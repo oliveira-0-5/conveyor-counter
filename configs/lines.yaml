@@ -1,0 +1,8 @@
+# Counting line per video, in pixel coordinates of the original frame.
+# Filled in at stage 5 (tracking and counting).
+#
+# <video_stem>:
+#   start: [x, y]
+#   end: [x, y]
+#   direction: in   # which crossing direction counts as a box passing
+{}
