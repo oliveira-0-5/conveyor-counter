@@ -6,7 +6,8 @@ PROJECT_ROOT: Path = Path(__file__).resolve().parents[2]
 
 DATA_DIR: Path = PROJECT_ROOT / "data"
 RAW_DIR: Path = DATA_DIR / "raw"
-ROBOFLOW_DIR: Path = RAW_DIR / "roboflow"
+ROBOFLOW_DIR: Path = RAW_DIR / "roboflow"  # box_conveyor (paper factory CCTV)
+ROBOFLOW2_DIR: Path = RAW_DIR / "roboflow2"  # count (white boxes, promo video)
 COUNTING_VIDEOS_DIR: Path = RAW_DIR / "videos" / "contagem"
 DOMAIN_VIDEOS_DIR: Path = RAW_DIR / "videos" / "dominio"
 GROUND_TRUTH_COUNTS: Path = RAW_DIR / "videos" / "contagens.csv"

@@ -17,8 +17,14 @@ Nenhum vídeo ou imagem está no repositório (exceto uma amostra pequena em `da
 | Dataset | Autor | Licença | Pasta | Link |
 |---|---|---|---|---|
 | box_conveyor (v4) | aimllearning-pe3ai (Roboflow Universe) | CC BY 4.0 | `data/raw/roboflow/` | <https://universe.roboflow.com/aimllearning-pe3ai/box_conveyor-o0ess/dataset/4> |
+| count (v1) | cmp-vs (Roboflow Universe) | CC BY 4.0 | `data/raw/roboflow2/` | <https://universe.roboflow.com/cmp-vs/count-wh25l/dataset/1> |
 
-O dataset original tem 193 imagens (166 de treino, 17 de validação, 10 de teste) e 6 classes de produto. Neste projeto as 6 classes são agrupadas numa só classe, `box` (ver etapa 3).
+- **box_conveyor:** 193 imagens de 2 câmaras de videovigilância de uma fábrica de papel, com 6 classes de produto agrupadas numa só, `box`.
+- **count:** 71 imagens, que correspondem a 27 frames únicos de um vídeo promocional de um fabricante de equipamento industrial. As imagens deste dataset **não são mostradas** neste repositório nem na demo, porque contêm a marca de terceiros sobreposta ao vídeo. São usadas só para treino e avaliação.
+
+Depois de remover duplicados e refazer a divisão por grupos, sem fugas entre conjuntos, ficam 139/39/26 imagens de treino/validação/teste. Detalhes em [`reports/dataset.md`](reports/dataset.md).
+
+**Privacidade:** o dataset box_conveyor mostra trabalhadores da fábrica. Qualquer imagem dele publicada aqui tem as pessoas desfocadas.
 
 ### Vídeos
 
@@ -32,7 +38,7 @@ O dataset original tem 193 imagens (166 de treino, 17 de validação, 10 de test
 
 As contagens reais, feitas à mão, ficam em `data/raw/videos/contagens.csv` (colunas `video,contagem_real`).
 
-**Privacidade:** se aparecerem pessoas, os rostos são desfocados antes de qualquer imagem ser publicada no README ou na demo.
+Os frames dos vídeos de domínio anotados por mim ficam em `data/frames/dominio/` e `data/labels/dominio/` (fora do Git). Guia de anotação: [`docs/anotacao.md`](docs/anotacao.md).
 
 ## Abordagem
 

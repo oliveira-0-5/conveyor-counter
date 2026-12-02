@@ -1,0 +1,9 @@
+<!-- Label Studio labeling config. Label values must match conveyor_counter/classes.py -->
+<View>
+  <Image name="image" value="$image" zoom="true" zoomControl="true"/>
+  <RectangleLabels name="label" toName="image">
+    <Label value="box" background="#E8A33D" hint="caixa rígida de cartão ou papel"/>
+    <Label value="bag" background="#3D7DE8" hint="saco, envelope de plástico, mala, mochila"/>
+    <Label value="bottle" background="#3DE88A" hint="garrafa"/>
+  </RectangleLabels>
+</View>

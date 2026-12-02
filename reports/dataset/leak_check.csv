@@ -1,0 +1,5 @@
+split_scheme,subset,crops,near_dup_train_crop(<= 6),median_nearest_dist
+orig_split,val,26,3,11.0
+orig_split,test,14,1,12.5
+split,val,47,0,14.0
+split,test,27,0,14.0

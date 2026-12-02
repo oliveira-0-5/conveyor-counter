@@ -1,0 +1,78 @@
+# Etapa 3: preparação do dataset
+
+Reproduzir:
+```bash
+uv run python -m conveyor_counter.prepare_dataset        # datasets Roboflow -> data/processed/boxes
+uv run python -m conveyor_counter.extract_domain_frames  # vídeos de domínio -> data/frames/dominio
+```
+
+## 1. O que há nos dados
+
+| | Dataset 1: box_conveyor | Dataset 2: count |
+|---|---|---|
+| Origem | 2 câmaras de videovigilância de uma fábrica de papel | 1 vídeo promocional de um fabricante de balanças, editado com 4 planos |
+| Imagens no export | 193 | 71 (27 frames × cerca de 3 cópias com brilho alterado) |
+| Classes originais | 6 marcas de resma (`jk_alpha`, `jk_xerox`, …) | `boxes` |
+| Formato das anotações | **Maioritariamente polígonos** (segmentação) | Retângulos |
+| Caixas por imagem (média / máx.) | 1,19 / 4 | 1,38 / 2 |
+| Área da caixa (mediana, % da imagem) | 11 % | 12,5 % |
+| Pessoas visíveis | Sim, trabalhadores em quase todas as imagens | Não |
+
+Todas as classes de origem passam a ser `box` (id 0 em `classes.py`). As classes `bag` e `bottle` ficam definidas desde já, para os IDs serem estáveis, mas só vão ter exemplos com os dados sintéticos e os frames de domínio.
+
+## 2. Problemas encontrados e decisões
+
+| Problema | Como foi detetado | Decisão |
+|---|---|---|
+| A maioria das anotações são polígonos e não retângulos | A primeira versão marcava 133/193 imagens como "duplicadas" (polígonos ignorados → imagens sem caixas → todas "iguais") | Cada polígono passa ao retângulo mínimo que o contém. Há teste |
+| Com câmara fixa, o hash da imagem inteira mede o fundo | Pares à distância 2 tinham caixas **diferentes** | Duplicados detetados pelas **anotações**; fugas verificadas pelo **hash dos recortes** de cada caixa |
+| Frames quase iguais (passadeira parada) | Mesmas caixas na mesma posição, com segundos de diferença no relógio da câmara | 15 imagens removidas (IoU ≥ 0,85 com uma imagem já mantida do mesmo grupo) |
+| Cópias de brilho pré-geradas no dataset 2 | Nomes dos ficheiros: o mesmo frame de origem 3 vezes | Fica uma por frame (mesma regra de duplicados). A augmentation é feita no treino |
+| A mesma caixa física em dois grupos | O hash dos recortes ligou blocos de tempo diferentes | Grupos fundidos: `cam_a_g05`+`g06` e `count_shot_b`+`c` |
+| Cliques acidentais (caixas de 1–2 px) | Estatística de área: mínimo ≈ 0 | 6 caixas removidas (lado < 0,5 % da imagem) |
+| A divisão original do Roboflow tinha fugas | Recortes do teste/validação quase iguais a recortes do treino | Nova divisão por grupos (abaixo) |
+
+## 3. Critério da divisão
+
+1. **Grupo = um "momento" de uma câmara.**
+   - Dataset 1: frames seguidos com menos de 30 frames (cerca de 1 s) de intervalo, ou capturas de ecrã com menos de 30 s de intervalo, pertencem ao mesmo grupo.
+   - Dataset 2: um grupo por plano de câmara, definido à vista. A deteção automática de cortes falhou: dentro do mesmo plano havia saltos de 79 e um regresso a um ângulo anterior dava 118.
+2. Os grupos que partilham uma caixa quase idêntica fundem-se.
+3. Os **grupos inteiros** são distribuídos por treino/validação/teste (alvo 70/15/15), **separadamente por câmara**. O algoritmo é guloso, com seed 42: grupos maiores primeiro, cada um para o conjunto mais abaixo do alvo.
+
+| | Treino | Validação | Teste |
+|---|---|---|---|
+| Imagens | 139 (68 %) | 39 (19 %) | 26 (13 %) |
+| Caixas | 171 | 47 | 27 |
+| … do dataset 1 | 150 | 38 | 23 |
+| … do dataset 2 | 21 | 9 | 4 |
+
+Com tão poucos grupos (16 no total), os rácios não podem ser exatos: um grupo de 73 imagens não se pode partir.
+
+## 4. Verificação de fugas
+
+Para cada caixa da validação e do teste, procurou-se a caixa do treino com o recorte mais parecido (dHash, 64 bits).
+
+| Divisão | Subconjunto | Caixas | Com "gémea" no treino (distância ≤ 6) |
+|---|---|---|---|
+| Original (Roboflow) | val | 26 | 3 |
+| Original (Roboflow) | teste | 14 | 1 |
+| **Nova** | val | 47 | **0** |
+| **Nova** | teste | 27 | **0** |
+
+## 5. Limitações a ter presentes
+- **O teste do Roboflow é pequeno** (27 caixas) e mede desempenho **dentro do domínio**: as mesmas câmaras e o mesmo produto do treino, mas noutros momentos. O mAP vai ter muita variância.
+- **As mesmas caixas físicas** podem repetir-se no dataset 2 (vídeo promocional com poucas caixas); o hash dos recortes só apanha as repetições mais evidentes.
+- **Pouca variedade:** quase não há cartão castanho nem vista lateral, que é exatamente o que aparece nos vídeos de contagem. É isso que o teste de domínio vai medir.
+
+## 6. Frames de domínio (para anotar)
+
+25 frames por vídeo: 15 de **adaptação** (primeiros 60 % do vídeo) e 10 de **teste** (últimos 30 %). Os 10 % do meio são descartados, para o último frame de adaptação e o primeiro de teste não serem quase iguais. Lista completa em `reports/dataset/domain_frames.csv`. Como anotar: [`docs/anotacao.md`](../docs/anotacao.md).
+
+| Vídeo | Conteúdo | Dificuldade principal |
+|---|---|---|
+| 5903898 | Triagem: caixas variadas e sacos de plástico | Muitos objetos, sacos e caixas misturados |
+| mixkit-20770 | Caixas castanhas, vista lateral | Desfocagem, caixas grandes cortadas |
+| 10472351 | Caixas pequenas dentro de cestos azuis | Desfocagem forte, oclusão pelo cesto |
+
+Não aparecem pessoas nestes vídeos.
