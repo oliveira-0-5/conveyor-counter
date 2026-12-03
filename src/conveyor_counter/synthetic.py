@@ -55,6 +55,30 @@ def resize_cutout(rgba: np.ndarray, target_height: int) -> np.ndarray:
     return cv2.resize(rgba, (width, max(1, target_height)), interpolation=interp)
 
 
+RECOLOURS = {"black": 45.0}  # target mean brightness (V, 0-255); white boxes exist for real
+
+
+def recolour(rgba: np.ndarray, tone: str) -> np.ndarray:
+    """Turn a cardboard cut-out into a black box, keeping its texture.
+
+    Saturation is cut to 15 % (cardboard brown -> near grey) and brightness is shifted
+    to the target mean with contrast halved, so tape, print and edges stay visible but
+    do not clip. Parcel2D has real brown and white boxes but no black ones; this is a
+    documented approximation, used only for the synthetic test clips.
+    """
+    target = RECOLOURS[tone]
+    hsv = cv2.cvtColor(rgba[..., :3], cv2.COLOR_BGR2HSV).astype(np.float32)
+    opaque = rgba[..., 3] > 0
+    v = hsv[..., 2]
+    mean = float(v[opaque].mean()) if opaque.any() else float(v.mean())
+    contrast = 0.5
+    hsv[..., 1] *= 0.15
+    hsv[..., 2] = np.clip(target + (v - mean) * contrast, 0, 255)
+    out = rgba.copy()
+    out[..., :3] = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+    return out
+
+
 def match_brightness(rgba: np.ndarray, reference: np.ndarray, strength: float = 0.5) -> np.ndarray:
     """Move the object's mean brightness `strength` of the way towards the reference patch."""
     out = rgba.copy()

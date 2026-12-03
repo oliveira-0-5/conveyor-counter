@@ -41,9 +41,9 @@ def line_from_gt(gt: dict) -> LineConfig:
     return LineConfig(tuple(ln["start"]), tuple(ln["end"]), tuple(ln["downstream"]))
 
 
-def run(out_root: Path, conf: float) -> pd.DataFrame:
+def run(out_root: Path, conf: float, models: dict[str, str] = MODELS) -> pd.DataFrame:
     rows = []
-    for tag, weights in MODELS.items():
+    for tag, weights in models.items():
         for gt_path in sorted(CLIPS_DIR.glob("*_gt.json")):
             gt = json.loads(gt_path.read_text())
             name = gt["scenario"]["name"]

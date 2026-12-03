@@ -43,8 +43,10 @@ reports/counting/**/*_positions.csv
 reports/counting/line_sweep/
 reports/evaluation/real_counts/
 reports/evaluation/cpu_pipeline/
+reports/evaluation_v2/**/*_positions.csv
+reports/evaluation_v2/**/*.mp4
 
-!models/yolo26n_pseudo.onnx
+!models/yolo26n_v3.onnx
 
 # Local notes, not part of the project
 docs/publicar.md

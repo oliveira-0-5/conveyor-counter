@@ -1,7 +1,8 @@
 {
- "order": 3,
- "titulo": "Armazém real (Pexels 5370836): exemplo de limitação",
- "descricao": "Passam 4 caixas de cartão e o modelo conta 2: as duas caixas pequenas não são detetadas (domain shift). Sacos e malas não são contados, como pretendido.",
+ "order": 1,
+ "titulo": "Armazém real",
+ "descricao": "Passam 4 caixas de cartão, sacos e uma embalagem de plástico. O modelo conta 4, mas não exatamente as certas: falha a caixa branca (≈10,5 s) e conta o saco desportivo (≈15,7 s). Os dois erros anulam-se no total.",
+ "fonte_nome": "Pexels 5370836",
  "fonte": "https://www.pexels.com/video/5370836/",
  "licenca": "Licença Pexels",
  "fps": 29.97002997002997,
@@ -24,7 +25,7 @@
  "classes_contadas": [
   "box"
  ],
- "contagem_modelo": 2,
+ "contagem_modelo": 4,
  "contagem_real": 4,
- "modelo": "yolo26n_pseudo.onnx"
+ "modelo": "yolo26n_v3.onnx"
 }

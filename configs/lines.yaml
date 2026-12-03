@@ -21,3 +21,20 @@
   end: [400, 690]
   downstream: [200, 600]
   anchor: bottom_center
+
+"5903898":
+  # Real, sorting belt seen from the side at an angle; parcels move right -> left (and
+  # slightly up, perspective). Vertical line at 40 % of the width, over the belt.
+  start: [768, 300]
+  end: [768, 1000]
+  downstream: [300, 650]
+  anchor: bottom_center
+
+"mixkit":
+  # Real (stock), large brown boxes close to the camera moving right -> left on a
+  # roller conveyor. Their bottoms are often cut by the frame edge, so the box centre
+  # is the anchor. Line at 40 % of the width.
+  start: [512, 0]
+  end: [512, 720]
+  downstream: [150, 400]
+  anchor: center

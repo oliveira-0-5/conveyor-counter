@@ -91,11 +91,23 @@ def draw_belt(offset: float) -> np.ndarray:
     return img
 
 
-def load_pool(cls: str) -> list[np.ndarray]:
+def load_pool(cls: str) -> list[tuple[str, np.ndarray]]:
+    """(cut-out file stem, BGRA image) for every TEST cut-out of a class."""
     files = sorted((CUTOUT_DIR / "test" / cls).glob("*.png"))
     if not files:
         raise FileNotFoundError(f"No test cut-outs for {cls}: run conveyor_counter.cutouts")
-    return [cv2.imread(str(f), cv2.IMREAD_UNCHANGED) for f in files]
+    return [(f.stem, cv2.imread(str(f), cv2.IMREAD_UNCHANGED)) for f in files]
+
+
+def cutout_kind(stem: str) -> str:
+    """Box type from the cut-out name, for per-type recall (cutouts.py naming)."""
+    if stem.endswith("_black"):
+        return "preta (recolorida)"
+    if stem.startswith("p2d_"):
+        return "parcel2d (real)"
+    if stem.startswith("rf_"):
+        return "resma (dataset 1)"
+    return "outra"
 
 
 def render(s: Scenario, out_dir: Path = OUT_DIR) -> dict:
@@ -126,14 +138,22 @@ def render(s: Scenario, out_dir: Path = OUT_DIR) -> dict:
             # ground truth: first forward crossing of the line by the object's centre
             if o["cls"] == "box" and not o["counted"] and prev_cx > LINE_X >= cx:
                 o["counted"] = True
-                events.append({"frame": f, "time_s": round(t, 3), "object_id": o["id"]})
+                events.append(
+                    {
+                        "frame": f,
+                        "time_s": round(t, 3),
+                        "object_id": o["id"],
+                        "cutout": o["cutout"],
+                        "kind": cutout_kind(o["cutout"]),
+                    }
+                )
         objects = [o for o in objects if o["x"] + o["w"] > -5 and o["x"] < W + 400]
 
         rightmost = max((o["x"] + o["w"] for o in objects), default=-1e9)
         if v < 0 and rightmost < W - pending_gap:
             is_distractor = rng.random() < s.distractor_share
             cls = str(rng.choice(["bag", "bottle"])) if is_distractor else "box"
-            rgba = pools[cls][rng.integers(len(pools[cls]))]
+            stem, rgba = pools[cls][rng.integers(len(pools[cls]))]
             rgba = resize_cutout(rgba, int(rng.integers(*heights[cls])))
             oh, ow = rgba.shape[:2]
             if ow < W // 3:  # skip absurdly wide cut-outs
@@ -142,6 +162,7 @@ def render(s: Scenario, out_dir: Path = OUT_DIR) -> dict:
                     {
                         "id": next_id,
                         "cls": cls,
+                        "cutout": stem,
                         "rgba": rgba,
                         "x": float(W),
                         "y": max(0, y),

@@ -168,23 +168,47 @@ def no_crossing_alerts(
     ]
 
 
+MOVE_PX = 20.0  # a track "has moved" once it is this far from where it was first seen
+
+
+def first_move(xy: np.ndarray, move_px: float = MOVE_PX) -> int | None:
+    """Index of the first point farther than move_px from the first one (None = never)."""
+    far = np.linalg.norm(xy - xy[0], axis=1) > move_px
+    return int(np.argmax(far)) if far.any() else None
+
+
+def scenery_tracks(positions: pd.DataFrame, move_px: float = MOVE_PX) -> set[int]:
+    """Tracks that never moved: boxes stacked in the background, not on the belt."""
+    return {
+        int(tid)
+        for tid, g in positions.sort_values("frame").groupby("track_id")
+        if first_move(g[["x", "y"]].to_numpy(), move_px) is None
+    }
+
+
 def jam_alerts(
     positions: pd.DataFrame, fps: float, min_stationary_s: float, tol_px: float
 ) -> list[Alert]:
-    """Tracks whose anchor stays within tol_px of where a stop began for >= min_stationary_s.
+    """Tracks that moved, then stayed within tol_px of one point for >= min_stationary_s.
 
     `positions` has columns track_id, frame, x, y. A run restarts whenever the object
-    moves more than tol_px away from the run's first point.
+    moves more than tol_px away from the run's first point. Only runs that begin after
+    the track has moved (first_move) count: a box that was never seen moving is part of
+    the scenery (e.g. a stack next to the belt), not a stuck box. Consequence: a belt
+    that is already stopped when the video starts is not reported.
     """
     alerts = []
     for tid, g in positions.sort_values("frame").groupby("track_id"):
         frames, xy = g["frame"].to_numpy(), g[["x", "y"]].to_numpy()
+        moved_at = first_move(xy)
+        if moved_at is None:
+            continue
         run_start = 0
         for i in range(1, len(g) + 1):
             moved = i < len(g) and np.linalg.norm(xy[i] - xy[run_start]) > tol_px
             if i == len(g) or moved:
                 duration = (frames[i - 1] - frames[run_start]) / fps
-                if duration >= min_stationary_s:
+                if duration >= min_stationary_s and run_start >= moved_at - 1:
                     start = frames[run_start] / fps
                     alerts.append(
                         Alert(
@@ -207,8 +231,10 @@ def split_stops(
     Overlapping stationary intervals are merged. If every object visible during a merged
     interval (present in >= min_presence of its frames) is among the stationary ones, the
     whole belt stopped -> one "linha_parada" alert. Otherwise the stationary objects are
-    stuck while others move -> their "encravamento" alerts are kept.
+    stuck while others move -> their "encravamento" alerts are kept. Scenery tracks
+    (never moved) do not count as "visible": a stack beside the belt is always still.
     """
+    scenery = scenery_tracks(positions)
     stops: list[Alert] = []
     jams: list[Alert] = []
     for group in _overlapping_groups(sorted(stationary, key=lambda a: a.start_s)):
@@ -216,7 +242,7 @@ def split_stops(
         f0, f1 = round(start * fps), round(end * fps)
         inside = positions[positions["frame"].between(f0, f1)]
         presence = inside.groupby("track_id")["frame"].nunique() / max(1, f1 - f0 + 1)
-        visible = set(presence[presence >= min_presence].index)
+        visible = set(presence[presence >= min_presence].index) - scenery
         still = {a.track_id for a in group}
         if visible <= still and len(still) >= 2:
             stops.append(Alert("linha_parada", start, end, f"{len(still)} objetos parados"))

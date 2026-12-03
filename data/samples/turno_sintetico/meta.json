@@ -1,9 +1,10 @@
 {
- "order": 1,
- "titulo": "Turno sintético (5 min) com abrandamento e paragem",
- "descricao": "Clip gerado neste projeto: recortes do conjunto de teste colados numa passadeira desenhada. Entre 120 s e 200 s a passadeira abranda para 20 % da velocidade; aos 240 s pára durante 6 s. Mostra os alertas e a carta de controlo.",
- "fonte": "Gerado neste projeto (conveyor_counter.synthetic_clips)",
- "licenca": "AGPL-3.0, como o resto do projeto",
+ "order": 2,
+ "titulo": "Turno sintético de 5 min",
+ "descricao": "Clip gerado neste projeto, com recortes do conjunto de teste: caixas reais (castanhas, brancas, impressas), caixas pretas recoloridas, resmas de papel, e sacos e garrafas que não devem ser contados. Entre 120 s e 200 s a passadeira abranda para 20 %; aos 240 s pára 6 s. O modelo conta 60 das 88 caixas (57 certas e 3 a mais): apanha cerca de 70 % das caixas reais e 64 % das pretas, mas só 1 de 6 resmas. As caixas falhadas criam alertas «sem passagens» que não deviam existir; a paragem aos 240 s é detetada.",
+ "fonte_nome": "gerado neste projeto",
+ "fonte": "https://github.com/oliveira-0-5/conveyor-counter",
+ "licenca": "AGPL-3.0",
  "fps": 30.0,
  "n_frames": 9000,
  "duration_s": 300.0,
@@ -24,7 +25,7 @@
  "classes_contadas": [
   "box"
  ],
- "contagem_modelo": 88,
- "contagem_real": 99,
- "modelo": "yolo26n_pseudo.onnx"
+ "contagem_modelo": 60,
+ "contagem_real": 88,
+ "modelo": "yolo26n_v3.onnx"
 }

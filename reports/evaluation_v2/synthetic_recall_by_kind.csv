@@ -1,0 +1,4 @@
+kind,A_real,B_mixed,C_pseudo,D_v2,E_v3,n
+parcel2d (real),0.508,0.651,0.286,0.857,0.73,63
+preta (recolorida),0.033,0.067,0.0,0.133,0.533,30
+resma (dataset 1),0.727,0.909,0.818,0.818,0.182,11

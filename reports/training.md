@@ -6,6 +6,8 @@ uv run python -m conveyor_counter.train --data real    # experiência A
 uv run python -m conveyor_counter.train --data mixed   # experiência B
 uv run --group teacher python -m conveyor_counter.autolabel   # pseudo-labels para C
 uv run python -m conveyor_counter.train --data pseudo  # experiência C
+uv run python -m conveyor_counter.train --data v2      # experiência D (uma classe, dataset v2)
+uv run python -m conveyor_counter.train --data v3      # experiência E (v2 + Open Images)
 uv run python -m conveyor_counter.plot_training
 ```
 
@@ -54,6 +56,23 @@ Tempo de treino na RTX 4060: **A: 3,7 min** (94 épocas) · **B: 11 min** (100 �
 - **Efeito nos vídeos de contagem**, onde está a diferença que interessa: no vídeo 3D (332263), que só tem caixas, o C dá 87 deteções `box` e 1 `bag`, contra 60 e 41 no B. No 5370836, as deteções `box` sobem de 19 para 67 nos mesmos 52 frames amostrados. As caixas castanhas passam a ser `box`. Continuam a falhar caixas pequenas e distantes, e a porta preta é detetada como `bag` (está parada, por isso não afeta a contagem). Ver `counting.md`.
 - **Riscos:** os erros do professor passam para o aluno. Mitigações: excluí o vídeo 10472351, onde o professor errava muito; retirei o prompt "bottle", que gerava falsas garrafas; e usei filtros de confiança, tamanho e NMS independente da classe. **A demo usa o C.**
 
+### D e E: uma só classe, só imagens reais (dataset v2 e v3)
+**Porquê:** o C chamava "mala" a caixas de cartão castanhas num vídeo novo, e corria mal nos outros vídeos reais. A causa estava nos dados (`dataset.md`, secção 9): havia mais exemplos sintéticos e pseudo-labels de "mala" do que caixas de cartão reais. O D e o E têm só a classe `box` e treinam só com imagens reais.
+
+**Configuração igual à de A, B e C**, incluindo as mesmas augmentations, seed e paciência. Assim, as diferenças vêm dos dados e não de afinações feitas depois de ver os resultados.
+
+| | Dados de treino | Épocas | Melhor época | mAP50-95 de validação | Tempo (RTX 4060) |
+|---|---|---|---|---|---|
+| D | v2: datasets 1 e 2, Glamma, Parcel2D (683 imagens, 1125 caixas) | 75 (paragem antecipada) | 50 | 0,856 | 18 min |
+| E | v3: v2 + 1200 fotografias "Box" do Open Images (1883 imagens, 3650 caixas) | 100 | 84 | 0,787 | 61 min |
+
+- **Os dois mAP de validação não são comparáveis:** a validação da v3 inclui fotografias do Open Images, que são mais difíceis e variadas.
+- **D:** a perda de validação desce até à época ~50 e depois sobe ligeiramente (0,57 → 0,67), um sinal de sobreajuste leve. Fica a melhor época, a 50.
+- **E:** ainda melhorava perto do fim. A melhor época é a 84, e a perda de validação está praticamente estável nas últimas épocas (0,67 → 0,69). Com mais épocas talvez ganhasse um pouco, mas mantive as 100 para a comparação com o D ser justa.
+- **Porque existe o E:** o D foi excelente no teste da v2, mas não encontrou nenhuma caixa em dois vídeos reais (`resultados.md`, secção 0). O E testa a hipótese de que faltava variedade de cenas, juntando só dados. **A demo usa o E.**
+
+Curvas: `reports/training/yolo26n_v2/` e `reports/training/yolo26n_v3/`.
+
 ## Ficheiros
-- Pesos: `models/yolo26n_real.pt`, `models/yolo26n_mixed.pt`, `models/yolo26n_pseudo.pt` (fora do Git).
+- Pesos: `models/yolo26n_real.pt`, `models/yolo26n_mixed.pt`, `models/yolo26n_pseudo.pt`, `models/yolo26n_v2.pt` e `models/yolo26n_v3.pt` (fora do Git). O `models/yolo26n_v3.onnx` da demo está no Git.
 - Curvas e matrizes de confusão: `reports/training/<run>/`. Não se copiam os mosaicos de batch do Ultralytics, porque mostram os trabalhadores sem desfocagem.

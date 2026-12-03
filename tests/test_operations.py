@@ -93,22 +93,46 @@ def _positions(tracks: dict[int, list[tuple[int, float]]]) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["track_id", "frame", "x", "y"])
 
 
-def test_everything_still_is_a_belt_stop_not_jams() -> None:
+def _move_then_stop(x0: float, n_move: int = 10, n_still: int = 30) -> list[tuple[int, float]]:
+    """Moves left 10 px/frame for n_move frames, then stays put."""
+    pts = [(f, x0 - 10 * f) for f in range(n_move)]
+    return pts + [(f, x0 - 10 * (n_move - 1)) for f in range(n_move, n_move + n_still)]
+
+
+def test_everything_stopping_together_is_a_belt_stop_not_jams() -> None:
     fps = 10
-    still = {tid: [(f, 100.0 * tid) for f in range(30)] for tid in (1, 2, 3)}
-    pos = _positions(still)
+    pos = _positions({tid: _move_then_stop(300.0 * tid) for tid in (1, 2, 3)})
     stops, jams = split_stops(jam_alerts(pos, fps, 2.0, 4), pos, fps)
     assert len(stops) == 1 and jams == []
     assert "3 objetos" in stops[0].detail
 
 
-def test_one_still_object_among_moving_ones_is_a_jam() -> None:
+def test_one_object_stopping_among_moving_ones_is_a_jam() -> None:
     fps = 10
-    tracks = {1: [(f, 100.0) for f in range(30)]}  # stuck
-    tracks[2] = [(f, 500.0 - 10 * f) for f in range(30)]  # keeps moving
+    tracks = {1: _move_then_stop(300.0)}  # gets stuck
+    tracks[2] = [(f, 900.0 - 10 * f) for f in range(40)]  # keeps moving
     pos = _positions(tracks)
     stops, jams = split_stops(jam_alerts(pos, fps, 2.0, 4), pos, fps)
     assert stops == [] and [a.track_id for a in jams] == [1]
+
+
+def test_never_moving_objects_are_scenery_not_jams() -> None:
+    # a stack of boxes beside the belt: detected all the time, never moves
+    fps = 10
+    tracks = {9: [(f, 50.0 + (f % 3)) for f in range(40)]}  # 2 px of detection jitter
+    tracks[2] = [(f, 900.0 - 10 * f) for f in range(40)]
+    pos = _positions(tracks)
+    stops, jams = split_stops(jam_alerts(pos, fps, 2.0, 4), pos, fps)
+    assert stops == [] and jams == []
+
+
+def test_belt_stop_is_found_with_scenery_in_view() -> None:
+    fps = 10
+    tracks = {tid: _move_then_stop(300.0 * tid) for tid in (1, 2)}
+    tracks[9] = [(f, 50.0) for f in range(40)]  # scenery, visible throughout
+    pos = _positions(tracks)
+    stops, jams = split_stops(jam_alerts(pos, fps, 2.0, 4), pos, fps)
+    assert len(stops) == 1 and jams == []
 
 
 def test_throughput_can_start_after_zero() -> None:

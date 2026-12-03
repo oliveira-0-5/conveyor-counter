@@ -1,4 +1,93 @@
-# Etapa 6: resultados e análise de erros
+# Resultados e análise de erros
+
+> **Atualização (etapa 9).** A secção 0 é a avaliação atual: modelos D e E, uma só classe, dataset v2/v3. **A demo usa o E.** As secções 1 a 7 são a avaliação original da etapa 6 (modelos A, B e C) e ficam como histórico. Os clips sintéticos foram regenerados com caixas mais variadas, por isso os números de contagem sintética das secções 1 a 7 referem-se aos clips antigos.
+
+## 0. Modelos D e E (etapa 9)
+
+Reproduzir:
+```bash
+uv run python -m conveyor_counter.evaluate_v2
+```
+Os dados brutos estão em [`evaluation_v2/`](evaluation_v2/). Os modelos A, B e C têm 3 classes; deles só contam as previsões `box`, porque só se contam caixas: uma caixa que o modelo chama "mala" conta como caixa falhada.
+
+### Deteção (teste da v3: 282 imagens, 407 caixas, 5 fontes)
+
+| Modelo | mAP50 | mAP50-95 | IC 95 % | sem Open Images (= teste da v2) | box_conveyor | count | Glamma | Parcel2D | Open Images |
+|---|---|---|---|---|---|---|---|---|---|
+| A: só real (v1) | 0,289 | 0,173 | 0,13–0,21 | 0,520 | 0,813 | 0,774 | 0,017 | 0,527 | 0,022 |
+| B: + sintético | 0,228 | 0,150 | 0,12–0,19 | 0,455 | 0,849 | 0,834 | 0,000 | 0,411 | 0,019 |
+| C: + pseudo-labels | 0,264 | 0,175 | 0,14–0,22 | 0,544 | 0,832 | 0,788 | 0,104 | 0,552 | 0,038 |
+| D: v2 | 0,328 | 0,246 | 0,20–0,29 | 0,763 | 0,728 | 0,856 | 0,834 | 0,766 | 0,012 |
+| **E: v3** | **0,821** | **0,600** | **0,55–0,66** | **0,796** | **0,877** | 0,845 | 0,803 | **0,771** | **0,502** |
+
+Diferenças emparelhadas em mAP50-95 (bootstrap, mesmas 1000 reamostragens): **E − D = +0,36** [0,31; 0,40], **E − A = +0,43** [0,38; 0,48], D − A = +0,07 [0,04; 0,11]. Todos os intervalos excluem o zero.
+
+**O que isto diz:**
+- Cada modelo é bom nas fontes que viu e fraco nas que não viu: o D tem 0,83 no Glamma e 0,01 no Open Images.
+- O E é o único razoável em todas as fontes.
+- Juntar o Open Images não piorou as fontes de passadeira: sem o Open Images, o E (0,796) fica pelo menos ao nível do D (0,763).
+- Nota: os ficheiros `.pt` usam letterbox retangular. O ONNX da demo (letterbox quadrado de 640) dá 0,668 no mesmo teste.
+
+### Contagem nos clips sintéticos (6 cenários, 104 caixas)
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| F1 de eventos | 0,562 | 0,675 | 0,412 | **0,784** | 0,757 |
+| Contagens a mais (FP) | 1 | 0 | 0 | 0 | 1 |
+
+Recall por tipo de caixa:
+
+| Tipo de caixa | n | A | B | C | D | E |
+|---|---|---|---|---|---|---|
+| Parcel2D (fotografias reais) | 63 | 0,51 | 0,65 | 0,29 | **0,86** | 0,73 |
+| Preta (recolorida) | 30 | 0,03 | 0,07 | 0,00 | 0,13 | **0,53** |
+| Resma (dataset 1) | 11 | 0,73 | **0,91** | 0,82 | 0,82 | 0,18 |
+
+- **Os sacos e as garrafas (distratores) quase nunca são contados:** em todos os modelos, o número de contagens a mais é 0 ou 1.
+- **O E perde as resmas**, que vêm de uma única fábrica e pesam pouco no treino depois de entrar o Open Images. Em contrapartida, é o único que apanha metade das caixas pretas.
+- O D e o E estão próximos no F1 global. Com 104 caixas, a diferença de 0,03 não é conclusiva.
+
+### Contagem nos vídeos reais (contagens à mão em `data/raw/videos/contagens.csv`)
+
+| Vídeo | Real | A | B | C | D | **E** |
+|---|---|---|---|---|---|---|
+| 332263 (animação 3D) | 2 | 0 | 1 | 2 | 0 | **2** |
+| 5370836 (armazém) | 4 | 0 | 1 | 2 | 0 | **4** |
+| mixkit-20770 (caixas grandes de perto) | 3 | 3 | 0 | 3 | 0 | **3** |
+| 5903898 (triagem de encomendas) | 4 | 4 | 1 | 6 | 3 | 8 |
+
+Os totais escondem erros que se anulam. Por isso, verifiquei frame a frame cada passagem contada pelo E:
+
+| Vídeo | Caixas de cartão contadas | Falhadas | Contagens a mais |
+|---|---|---|---|
+| 332263 | 2 de 2 | 0 | 0 |
+| 5370836 | 3 de 4 | a caixa branca (≈10,5 s) | o saco desportivo (≈15,7 s) |
+| mixkit | 3 de 3 | 0 | 0 |
+| 5903898 | 4 de 4 | 0 | 4 embalagens embrulhadas em plástico (1 azul, 2 pretas, 1 branca) |
+| **Total** | **12 de 13** | **1** | **1 saco + 4 embalagens de plástico** |
+
+- As 4 embalagens de plástico do 5903898 têm forma de caixa. A regra deste projeto, fixada antes de ver os resultados, diz que não contam. Com uma regra "encomenda retangular", seriam acertos. É uma ambiguidade da definição, não um erro visual grosseiro.
+- O vídeo 10472351 não tem contagem: as caixas vêm dentro de cestos, há desfocagem forte e saltos de enquadramento, e não há nenhuma linha onde a passagem seja inequívoca.
+
+![C (antigo) e E (novo) nos mesmos frames reais](figures/evaluation_v2/c_vs_e.jpg)
+
+*Linha de cima (mixkit): o E deteta as caixas grandes, mas parte a segunda em várias caixas sobrepostas. Meio (5370836): o E apanha a pilha do fundo e a caixa pequena, mas falha a caixa branca, que o C deteta. Baixo (5903898): os dois detetam as caixas; o C marca os sacos como `bag`.*
+
+### Honestidade sobre o processo
+- **Os 4 vídeos reais foram usados para diagnosticar o D.** Foi ao ver o D falhar no mixkit e no 5370836 que decidi juntar o Open Images.
+- Para limitar o risco de afinar o modelo ao teste, o E **só muda os dados**: hiperparâmetros, augmentations e seed são os de A a D, e treinei-o uma única vez.
+- Mesmo assim, estes 4 vídeos já não são um teste totalmente "cego" para o E. A medida independente é o teste da v3, com 5 fontes e 407 caixas.
+- **As caixas "de cenário" (pilhas paradas ao lado da passadeira)** passaram a ser detetadas pelo E e geravam alertas falsos de encravamento. A regra mudou: só há encravamento se um objeto que **já se moveu** parar enquanto os outros andam (`operations.jam_alerts`). Com isso, os exemplos reais ficam sem alertas falsos.
+
+### Limitações que continuam
+1. **Caixas brancas lisas em fundo claro** (5370836) e **caixas desfocadas muito próximas** (mixkit) ainda dão deteções falhadas ou partidas.
+2. **Embalagens de plástico com forma de caixa** são contadas. Distingui-las exigiria anotar essa classe em imagens reais.
+3. **As resmas do dataset 1** perderam recall nos clips sintéticos.
+4. **A linha automática da demo** (`auto_line.py`) usa o movimento dos primeiros 4 s. Numa passadeira em S pode atravessar dois troços, por isso a linha manual continua disponível.
+
+---
+
+# Etapa 6 (histórico): modelos A, B e C
 
 Reproduzir:
 ```bash

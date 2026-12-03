@@ -1,0 +1,31 @@
+{
+ "order": 3,
+ "titulo": "Triagem de encomendas",
+ "descricao": "As 4 caixas de cartão são todas contadas. O modelo conta também 4 embalagens embrulhadas em plástico (azul, preto e branco), que pela regra deste projeto não são caixas: têm forma de caixa e o modelo não consegue ver o que está dentro.",
+ "fonte_nome": "Pexels 5903898",
+ "fonte": "https://www.pexels.com/video/5903898/",
+ "licenca": "Licença Pexels",
+ "fps": 29.97002997002997,
+ "n_frames": 607,
+ "duration_s": 20.25,
+ "linha": {
+  "start": [
+   768,
+   300
+  ],
+  "end": [
+   768,
+   1000
+  ],
+  "downstream": [
+   300,
+   650
+  ]
+ },
+ "classes_contadas": [
+  "box"
+ ],
+ "contagem_modelo": 8,
+ "contagem_real": 4,
+ "modelo": "yolo26n_v3.onnx"
+}

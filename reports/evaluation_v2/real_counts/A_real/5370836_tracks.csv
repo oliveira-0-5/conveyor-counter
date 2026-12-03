@@ -1,0 +1,4 @@
+track_id,first_s,last_s,n_frames_seen,class,counted,path_px
+1,2.536,2.569,2,box,False,11.36675292901656
+4,11.311,11.311,1,box,False,0.0
+6,12.212,17.017,140,box,False,659.8779750098472

@@ -131,3 +131,63 @@ O professor é o `IDEA-Research/grounding-dino-tiny` (Apache-2.0, via Hugging Fa
 | Resultado | 203 frames, 1043 objetos (`box` 523, `bag` 520) | Lista em [`dataset/pseudo_labels.csv`](dataset/pseudo_labels.csv) |
 
 As pseudo-labels entram **só no treino** (`data_pseudo.yaml`). A validação e o teste continuam a ser os de B. Limitação: não há anotação manual destes frames, por isso a qualidade das pseudo-labels foi verificada visualmente por amostragem e não medida.
+
+## 9. Dataset v2 e v3: uma só classe e mais variedade (depois do primeiro teste público)
+
+**O que motivou a mudança.** Num vídeo de caixas de cartão castanhas sobre roletes, o modelo C chamava "mala" a várias caixas. Os outros vídeos reais também corriam mal. A causa estava nos dados do treino de C:
+- cerca de 600 caixas, todas resmas de papel da mesma fábrica, sem cartão castanho;
+- contra cerca de 735 exemplos de "mala": 215 malas do COCO coladas nas imagens e 520 pseudo-labels "suitcase", algumas das quais eram, na verdade, caixas.
+
+O modelo aprendeu que um objeto castanho, retangular e isolado é uma mala.
+
+**Decisões:**
+- **Uma só classe, `box`.** As classes `bag` e `bottle` só existiam em dados sintéticos ou pseudo-labels e nunca foram validadas em imagens reais.
+- **Só imagens reais no treino.** Saem os dados sintéticos (copy-paste) e as pseudo-labels.
+- **Duas fontes novas na v2**, ambas CC BY 4.0, ambas com cartão:
+
+| Fonte | Conteúdo | Divisão |
+|---|---|---|
+| [Boxes on Glamma Conveyor v3](https://universe.roboflow.com/boxes-jdugd/boxes-on-glamma-conveyor-4anp5) | 589 frames de **um único vídeo**: caixas castanhas numa passadeira azul, vista de cima. Fica só `Box` (`Hand` e `Person` saem). Aparecem pessoas: estas imagens nunca são publicadas | **Pelo tempo:** primeiros 70 % para treino, 15 % para validação e 15 % para teste. São descartados 30 frames de cada lado de cada fronteira. Com 15 frames de intervalo havia 2 caixas da validação quase iguais a caixas do treino; com 45 frames, a validação ficava quase vazia |
+| [Parcel2D Real](https://zenodo.org/records/8031971) (Naumann et al., CVPRW 2023) | 390 fotografias (1280×960) de 1 a 3 caixas no exterior: castanhas, brancas, impressas e danificadas. As classes `normal box` e `damaged box` passam a `box` | **Por grupos.** As imagens que partilham um modelo 3D (`model_N.obj`, ou seja, a mesma caixa física) formam um grupo, e depois fundem-se os grupos que partilham recortes quase iguais (regra da v1) |
+
+- **Rejeitado:** [box_conveyor v2 (ws-006sc)](https://universe.roboflow.com/ws-006sc/box_conveyor), também CC BY 4.0. Mostra packs de garrafas em tabuleiros de plástico, e não caixas de cartão. Tem só 140 frames únicos, cada um exportado 3 vezes com augmentation, e muitos não têm anotações.
+
+**v3 = v2 + Open Images.** O modelo D, treinado na v2, foi muito bom no teste da v2, mas não encontrou nenhuma caixa em dois vídeos reais:
+- caixas grandes e desfocadas, filmadas de perto (mixkit);
+- um armazém com pouca luz (5370836).
+
+Cada fonte da v2 é um só tipo de cena; faltava variedade de pontos de vista, escalas e contextos. A v3 junta fotografias da classe "Box" do [Open Images V7](https://storage.googleapis.com/openimages/web/index.html) (anotações CC BY 4.0, imagens CC BY 2.0):
+- Entram só imagens em que todas as caixas são objetos individuais e reais: sem `IsGroupOf` (um retângulo à volta de uma pilha), sem `IsDepiction` (um desenho ou fotografia de uma caixa) e sem `IsInside`.
+- No treino entra uma amostra de 1200 imagens (seed 42), para o Open Images não abafar as fontes de passadeiras.
+- A validação e o teste do Open Images são os nossos.
+- A classe "Box" do Open Images é larga: também inclui caixas de presente, de madeira e de plástico.
+
+| v3 | Treino | Validação | Teste |
+|---|---|---|---|
+| box_conveyor (dataset 1) | 123 imagens / 150 caixas | 32 / 38 | 23 / 23 |
+| count (dataset 2) | 16 / 21 | 7 / 9 | 3 / 4 |
+| Glamma | 271 / 565 | 29 / 119 | 10 / 17 |
+| Parcel2D | 273 / 389 | 59 / 70 | 58 / 73 |
+| Open Images | 1200 / 2525 | 65 / 107 | 188 / 290 |
+| **Total** | **1883 / 3650** | **192 / 343** | **282 / 407** |
+
+A v2 é a mesma tabela sem a linha do Open Images: 683 / 1125, 127 / 236 e 94 / 117.
+
+**Verificação de fugas (dHash dos recortes, distância ≤ 6):**
+- **v2:** 1 caixa da validação, em 236, com "gémea" no treino; no teste, 0 em 117.
+- **v3:** 6 caixas em 343 na validação e 3 em 407 no teste. As do teste são todas do Open Images: fotografias diferentes de caixas lisas, que dão hashes parecidos.
+
+**Clips sintéticos de teste.** As caixas passam a ser:
+- 73 recortes reais do Parcel2D (castanhas, brancas e impressas, com máscara de segmentação, só do conjunto de teste);
+- 25 versões **pretas**, feitas por recoloração (`synthetic.recolour`: saturação a 15 %, brilho médio 45, contraste a metade), porque nenhuma fonte tem caixas pretas reais;
+- as 16 resmas antigas.
+
+Os sacos e as garrafas do COCO continuam nos clips, **sem label**, como distratores: se forem contados, contam como falsos positivos.
+
+Reproduzir:
+```bash
+uv run python -m conveyor_counter.prepare_dataset_v2                     # v2
+uv run python -m conveyor_counter.openimages_boxes                       # descarrega Open Images
+uv run python -m conveyor_counter.prepare_dataset_v2 --with-openimages   # v3
+uv run python -m conveyor_counter.cutouts && uv run python -m conveyor_counter.synthetic_clips
+```

@@ -194,7 +194,7 @@ def assign_splits(records: list[Record]) -> None:
             rec.split = split
 
 
-def write_dataset(records: list[Record], out_dir: Path) -> None:
+def write_dataset(records: list[Record], out_dir: Path, names: tuple[str, ...] = CLASSES) -> None:
     if out_dir.exists():
         shutil.rmtree(out_dir)  # generated folder: always rebuilt from raw data
     for r in records:
@@ -211,7 +211,7 @@ def write_dataset(records: list[Record], out_dir: Path) -> None:
         "train": "train/images",
         "val": "val/images",
         "test": "test/images",
-        "names": dict(enumerate(CLASSES)),
+        "names": dict(enumerate(names)),
     }
     (out_dir / "data.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
 

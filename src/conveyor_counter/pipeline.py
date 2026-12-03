@@ -3,7 +3,10 @@
 Per frame:
 1. YOLO detects objects; Ultralytics' ByteTrack (configs/bytetrack.yaml) assigns ids.
 2. The anchor point of every tracked box (bottom centre by default) goes to LineCounter.
-3. supervision draws boxes, ids, short trails, the line and the counter.
+3. supervision draws boxes, short trails, the line (with an arrow for the counted
+   direction) and the counter. Boxes already counted turn green and are labelled with
+   their count order ("caixa 3"); raw tracker ids are not shown, because ByteTrack also
+   spends ids on short-lived tracks, so they jump (1, 5, 6...) and confuse viewers.
 
 Outputs (per video, in the chosen output folder):
     <id>_annotated.mp4   annotated video
@@ -74,11 +77,24 @@ class RunResult:
     processing_fps: float
 
 
+# BGR: pending = muted blue-grey, counted = green (labelled, so never colour alone)
+PENDING_COLOR, COUNTED_COLOR = sv.Color(r=120, g=144, b=168), sv.Color(r=46, g=160, b=67)
+
+
 def draw_overlay(frame: np.ndarray, line: LineConfig, count: int, label: str) -> np.ndarray:
     p1 = tuple(int(v) for v in line.start)
     p2 = tuple(int(v) for v in line.end)
     t = max(2, frame.shape[1] // 600)
     cv2.line(frame, p1, p2, (0, 0, 255), t + 1)
+    # arrow from the middle of the line towards the counted side
+    mid = np.array([(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2])
+    d = np.array(line.downstream, dtype=float) - mid
+    if np.linalg.norm(d) > 0:
+        tip = mid + d / np.linalg.norm(d) * frame.shape[1] * 0.05
+        cv2.arrowedLine(
+            frame, tuple(int(v) for v in mid), tuple(int(v) for v in tip), (0, 0, 255), t + 1,
+            tipLength=0.35,
+        )  # fmt: skip
     text = f"{label}: {count}"
     scale = frame.shape[1] / 1000
     (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, t)
@@ -108,9 +124,12 @@ def process_video(
     tracks: dict[int, TrackLog] = {}
 
     t = max(2, info.width // 640)
-    box_ann = sv.BoxAnnotator(thickness=t)
-    label_ann = sv.LabelAnnotator(text_scale=info.width / 2000, text_thickness=max(1, t - 1))
-    trace_ann = sv.TraceAnnotator(thickness=t, trace_length=int(info.fps))
+    palette = sv.ColorPalette([PENDING_COLOR, COUNTED_COLOR])
+    box_ann = sv.BoxAnnotator(color=palette, thickness=t)
+    label_ann = sv.LabelAnnotator(
+        color=COUNTED_COLOR, text_scale=info.width / 1800, text_thickness=max(1, t - 1)
+    )
+    trace_ann = sv.TraceAnnotator(color=palette, thickness=t, trace_length=int(info.fps))
     writer = None
     if write_video:
         writer = cv2.VideoWriter(
@@ -153,13 +172,15 @@ def process_video(
         if writer is not None:
             frame = result.orig_img.copy()
             if has_ids:
-                labels = [
-                    f"#{tid} {names[int(c)]}"
-                    for tid, c in zip(det.tracker_id, det.class_id, strict=True)
-                ]
-                frame = trace_ann.annotate(frame, det)
-                frame = box_ann.annotate(frame, det)
-                frame = label_ann.annotate(frame, det, labels)
+                order = {e.track_id: k + 1 for k, e in enumerate(counter.events)}
+                counted = np.array([int(tid) in order for tid in det.tracker_id])
+                lookup = counted.astype(np.int64)  # palette index: 0 pending, 1 counted
+                frame = trace_ann.annotate(frame, det, custom_color_lookup=lookup)
+                frame = box_ann.annotate(frame, det, custom_color_lookup=lookup)
+                if counted.any():
+                    done = det[counted]
+                    labels = [f"caixa {order[int(tid)]}" for tid in done.tracker_id]
+                    frame = label_ann.annotate(frame, done, labels)
             writer.write(draw_overlay(frame, line, counter.count, label))
     elapsed = time.perf_counter() - start
     if writer is not None:
