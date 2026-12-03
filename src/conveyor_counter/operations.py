@@ -1,0 +1,220 @@
+"""Operational statistics and alerts from counting events and track positions.
+
+Statistics
+- throughput per time window (boxes per window, scaled to per minute);
+- inter-arrival time between consecutive boxes (regularity of the line);
+- transit time: how long each counted box was visible (proxy for belt speed);
+- availability: share of time the belt was not stopped.
+
+Alerts
+- belt stopped ("linha_parada"): every object on screen is stationary at the same time
+  (seen in the image, so it does not depend on boxes being counted);
+- jam ("encravamento"): one object stationary while the others keep moving;
+- no crossings ("sem_passagens"): nothing counted for more than `max_gap_s` seconds
+  (belt running empty, or upstream problem); also fires when boxes are missed, so it is
+  a symptom, not a diagnosis;
+- slowdown ("abrandamento"): a window whose count falls below the lower control limit
+  of a c-chart.
+
+Why a c-chart for slowdowns: counts of independent arrivals per fixed window are
+roughly Poisson, whose variance equals its mean. The classic SPC chart for counts
+therefore uses centre c = mean count of a baseline period and limits c +/- 3*sqrt(c).
+A point below the lower limit is very unlikely (~0.1 %) if the process is unchanged.
+No hand-picked "less than X per minute" thresholds.
+Caveat: the lower limit is above 0 only when c > 9, i.e. windows must hold more than
+9 boxes on average (`min_window_s`); with shorter windows no slowdown can ever fire.
+"""
+
+import math
+from collections.abc import Sequence
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+
+@dataclass(frozen=True)
+class Alert:
+    kind: str  # "linha_parada" | "encravamento" | "sem_passagens" | "abrandamento"
+    start_s: float
+    end_s: float
+    detail: str
+    track_id: int | None = None  # set for per-object alerts (jams)
+
+
+def throughput(event_times: Sequence[float], duration_s: float, window_s: float) -> pd.DataFrame:
+    """Count of events per consecutive window [k*w, (k+1)*w). Partial last window dropped."""
+    n_windows = int(duration_s // window_s)
+    counts = np.zeros(n_windows, dtype=int)
+    for t in event_times:
+        k = int(t // window_s)
+        if k < n_windows:
+            counts[k] += 1
+    return pd.DataFrame(
+        {
+            "start_s": np.arange(n_windows) * window_s,
+            "count": counts,
+            "per_minute": counts * (60.0 / window_s),
+        }
+    )
+
+
+def c_chart_limits(baseline_counts: Sequence[int]) -> tuple[float, float, float]:
+    """(centre, lower, upper) control limits for counts per window (Poisson model)."""
+    if len(baseline_counts) == 0:
+        raise ValueError("baseline needs at least one window")
+    c = float(np.mean(baseline_counts))
+    return c, max(0.0, c - 3 * math.sqrt(c)), c + 3 * math.sqrt(c)
+
+
+def min_window_s(rate_per_min: float, min_c: float = 9.0) -> float:
+    """Shortest window whose expected count exceeds min_c (c > 9 <=> lower limit > 0)."""
+    if rate_per_min <= 0:
+        return float("inf")
+    return min_c * 60.0 / rate_per_min
+
+
+def slowdown_alerts(windows: pd.DataFrame, window_s: float, lcl: float) -> list[Alert]:
+    """Windows whose count is strictly below the lower control limit."""
+    return [
+        Alert("abrandamento", r.start_s, r.start_s + window_s, f"{r.count} < LCI {lcl:.1f}")
+        for r in windows.itertuples()
+        if r.count < lcl
+    ]
+
+
+def no_crossing_alerts(
+    event_times: Sequence[float], duration_s: float, max_gap_s: float
+) -> list[Alert]:
+    """Gaps without crossings longer than max_gap_s, from the first crossing to the end.
+
+    The gap before the first crossing is ignored: at the start of a recording the belt
+    may simply not have brought the first box to the line yet.
+    """
+    if len(event_times) == 0:
+        return []
+    times = [*sorted(event_times), duration_s]
+    return [
+        Alert("sem_passagens", a, b, f"{b - a:.1f} s sem passagens")
+        for a, b in zip(times[:-1], times[1:], strict=True)
+        if b - a > max_gap_s
+    ]
+
+
+def jam_alerts(
+    positions: pd.DataFrame, fps: float, min_stationary_s: float, tol_px: float
+) -> list[Alert]:
+    """Tracks whose anchor stays within tol_px of where a stop began for >= min_stationary_s.
+
+    `positions` has columns track_id, frame, x, y. A run restarts whenever the object
+    moves more than tol_px away from the run's first point.
+    """
+    alerts = []
+    for tid, g in positions.sort_values("frame").groupby("track_id"):
+        frames, xy = g["frame"].to_numpy(), g[["x", "y"]].to_numpy()
+        run_start = 0
+        for i in range(1, len(g) + 1):
+            moved = i < len(g) and np.linalg.norm(xy[i] - xy[run_start]) > tol_px
+            if i == len(g) or moved:
+                duration = (frames[i - 1] - frames[run_start]) / fps
+                if duration >= min_stationary_s:
+                    start = frames[run_start] / fps
+                    alerts.append(
+                        Alert(
+                            "encravamento",
+                            start,
+                            start + duration,
+                            f"objeto #{tid} parado",
+                            int(tid),
+                        )
+                    )
+                run_start = i
+    return alerts
+
+
+def split_stops(
+    stationary: Sequence[Alert], positions: pd.DataFrame, fps: float, min_presence: float = 0.5
+) -> tuple[list[Alert], list[Alert]]:
+    """Separate a stopped belt from jams, given per-object stationary alerts (jam_alerts).
+
+    Overlapping stationary intervals are merged. If every object visible during a merged
+    interval (present in >= min_presence of its frames) is among the stationary ones, the
+    whole belt stopped -> one "linha_parada" alert. Otherwise the stationary objects are
+    stuck while others move -> their "encravamento" alerts are kept.
+    """
+    stops: list[Alert] = []
+    jams: list[Alert] = []
+    for group in _overlapping_groups(sorted(stationary, key=lambda a: a.start_s)):
+        start, end = min(a.start_s for a in group), max(a.end_s for a in group)
+        f0, f1 = round(start * fps), round(end * fps)
+        inside = positions[positions["frame"].between(f0, f1)]
+        presence = inside.groupby("track_id")["frame"].nunique() / max(1, f1 - f0 + 1)
+        visible = set(presence[presence >= min_presence].index)
+        still = {a.track_id for a in group}
+        if visible <= still and len(still) >= 2:
+            stops.append(Alert("linha_parada", start, end, f"{len(still)} objetos parados"))
+        else:
+            jams.extend(group)
+    return stops, jams
+
+
+def _overlapping_groups(alerts: Sequence[Alert]) -> list[list[Alert]]:
+    """Group alerts (sorted by start) whose time intervals overlap, transitively."""
+    groups: list[list[Alert]] = []
+    end = -math.inf
+    for a in alerts:
+        if a.start_s > end:  # no overlap with the current group: start a new one
+            groups.append([a])
+            end = a.end_s
+        else:
+            groups[-1].append(a)
+            end = max(end, a.end_s)
+    return groups
+
+
+def summarize(
+    events: pd.DataFrame,
+    tracks: pd.DataFrame,
+    duration_s: float,
+    stop_alerts: Sequence[Alert],
+) -> dict[str, float]:
+    """Headline numbers for the report and the demo. Availability uses belt stops."""
+    times = np.sort(events["time_s"].to_numpy()) if len(events) else np.array([])
+    gaps = np.diff(times)
+    counted = tracks[tracks["counted"]] if len(tracks) else tracks
+    transit = (counted["last_s"] - counted["first_s"]).to_numpy() if len(counted) else np.array([])
+    stopped = sum(a.end_s - a.start_s for a in stop_alerts)
+    return {
+        "total": int(len(events)),
+        "por_minuto": round(len(events) / duration_s * 60, 2) if duration_s else 0.0,
+        "intervalo_medio_s": round(float(gaps.mean()), 2) if len(gaps) else float("nan"),
+        "intervalo_desvio_s": round(float(gaps.std()), 2) if len(gaps) else float("nan"),
+        "passagem_mediana_s": round(float(np.median(transit)), 2) if len(transit) else float("nan"),
+        "disponibilidade": round(float(1 - stopped / duration_s), 3)
+        if duration_s
+        else float("nan"),
+    }
+
+
+def analyze(
+    events: pd.DataFrame,
+    tracks: pd.DataFrame,
+    positions: pd.DataFrame,
+    fps: float,
+    duration_s: float,
+    min_stationary_s: float = 2.0,
+    tol_px: float = 5.0,
+    gap_factor: float = 3.0,
+) -> tuple[dict[str, float], list[Alert]]:
+    """Statistics + all alerts from one pipeline run (the CSVs pipeline.py writes).
+
+    The no-crossing threshold adapts to the line: gap_factor x median inter-arrival time.
+    """
+    times = np.sort(events["time_s"].to_numpy()) if len(events) else np.array([])
+    max_gap = gap_factor * float(np.median(np.diff(times))) if len(times) > 2 else math.inf
+    stops, jams = split_stops(jam_alerts(positions, fps, min_stationary_s, tol_px), positions, fps)
+    alerts = sorted(
+        [*stops, *jams, *no_crossing_alerts(times, duration_s, max_gap)],
+        key=lambda a: a.start_s,
+    )
+    return summarize(events, tracks, duration_s, stops), alerts

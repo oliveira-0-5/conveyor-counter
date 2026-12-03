@@ -1,0 +1,7 @@
+scenario,total,por_minuto,intervalo_medio_s,intervalo_desvio_s,passagem_mediana_s,disponibilidade,alertas
+distratores,11,16.5,3.15,1.49,7.2,1.0,
+encostadas,39,58.5,0.92,0.36,8.63,1.0,
+normal,17,25.5,1.95,0.72,7.07,1.0,
+oclusao,12,18.0,3.14,1.79,6.93,1.0,sem_passagens 11.0-17.6s; sem_passagens 31.8-38.4s
+paragens,11,16.5,3.18,2.22,7.4,0.798,sem_passagens 8.9-16.6s; linha_parada 10.0-14.0s; sem_passagens 24.8-32.0s; linha_parada 25.0-29.0s
+recuo,15,22.5,2.55,0.96,7.23,1.0,

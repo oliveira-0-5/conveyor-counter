@@ -4,10 +4,12 @@ Reproduzir:
 ```bash
 uv run python -m conveyor_counter.train --data real    # experiência A
 uv run python -m conveyor_counter.train --data mixed   # experiência B
+uv run --group teacher python -m conveyor_counter.autolabel   # pseudo-labels para C
+uv run python -m conveyor_counter.train --data pseudo  # experiência C
 uv run python -m conveyor_counter.plot_training
 ```
 
-## Configuração (igual nas duas experiências)
+## Configuração (igual nas três experiências)
 
 | | Valor | Porquê |
 |---|---|---|
@@ -44,6 +46,14 @@ Tempo de treino na RTX 4060: **A: 3,7 min** (94 épocas) · **B: 11 min** (100 �
 
 **Qual é melhor nas caixas?** Isso decide-se na etapa 6, no mesmo teste real para A e B. Os 0,83 de A são valores **dentro do domínio**: as mesmas duas câmaras do treino. Não se esperam valores destes nos vídeos de contagem.
 
+### C: B + pseudo-labels de vídeos de domínio
+**Porquê:** nos vídeos de contagem, o B confundia caixas de cartão castanho com sacos. Os recortes colados de caixas são todos resmas brancas do dataset 1, e não há cartão castanho no treino. Em vez de anotar à mão, usei *knowledge distillation*. Um modelo grande de vocabulário aberto, o **Grounding DINO tiny** (Apache-2.0), anota frames dos vídeos de domínio a partir de texto ("cardboard box", "plastic bag", ...). O YOLO26n treina com essas anotações e continua rápido o suficiente para CPU. O processo está descrito em `dataset.md`, secção 8.
+
+- **Convergência:** a melhor época é a 31, e a paragem antecipada termina o treino na época 56. Converge mais cedo do que A e B porque há mais imagens por época.
+- **mAP50-95 de validação: 0,770 no total e 0,837 na classe `box`**. A validação é a mesma de B (real + sintético), por isso o número é comparável com o de B e não com o de A. As pseudo-labels não entram na validação nem no teste, porque são ruidosas e mediriam o professor e não o aluno.
+- **Efeito nos vídeos de contagem**, onde está a diferença que interessa: no vídeo 3D (332263), que só tem caixas, o C dá 87 deteções `box` e 1 `bag`, contra 60 e 41 no B. No 5370836, as deteções `box` sobem de 19 para 67 nos mesmos 52 frames amostrados. As caixas castanhas passam a ser `box`. Continuam a falhar caixas pequenas e distantes, e a porta preta é detetada como `bag` (está parada, por isso não afeta a contagem). Ver `counting.md`.
+- **Riscos:** os erros do professor passam para o aluno. Mitigações: excluí o vídeo 10472351, onde o professor errava muito; retirei o prompt "bottle", que gerava falsas garrafas; e usei filtros de confiança, tamanho e NMS independente da classe. **A demo usa o C.**
+
 ## Ficheiros
-- Pesos: `models/yolo26n_real.pt`, `models/yolo26n_mixed.pt` (fora do Git).
+- Pesos: `models/yolo26n_real.pt`, `models/yolo26n_mixed.pt`, `models/yolo26n_pseudo.pt` (fora do Git).
 - Curvas e matrizes de confusão: `reports/training/<run>/`. Não se copiam os mosaicos de batch do Ultralytics, porque mostram os trabalhadores sem desfocagem.

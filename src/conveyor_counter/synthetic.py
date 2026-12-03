@@ -92,20 +92,29 @@ def paste(
         k = 2 * feather_px + 1
         alpha = cv2.GaussianBlur(alpha, (k, k), 0) * (alpha > 0)  # soften inside edge only
 
-    out = background.copy().astype(np.float32)
+    out = background.copy()
     if shadow:
-        # Soft dark copy of the silhouette, offset down-right, under the object.
+        # Soft dark copy of the silhouette, offset down-right, under the object. Computed
+        # only in a region of interest around the object (blurring the whole frame for
+        # every object was the bottleneck when rendering video clips).
         off = max(2, h // 25)
-        sh = np.zeros((bh, bw), dtype=np.float32)
-        y2, x2 = min(bh, y + off + h), min(bw, x + off + w)
-        sh[y + off : y2, x + off : x2] = alpha[: y2 - y - off, : x2 - x - off]
-        sh = cv2.GaussianBlur(sh, (0, 0), sigmaX=max(1.0, h / 30))
-        out *= 1 - 0.35 * sh[..., None]
+        sigma = max(1.0, h / 30)
+        pad = int(3 * sigma) + 1
+        rx1, ry1 = max(0, x - pad), max(0, y - pad)
+        rx2, ry2 = min(bw, x + w + off + pad), min(bh, y + h + off + pad)
+        sh = np.zeros((ry2 - ry1, rx2 - rx1), dtype=np.float32)
+        sy, sx = y + off - ry1, x + off - rx1  # shadow's top-left inside the ROI
+        sh_h, sh_w = min(h, sh.shape[0] - sy), min(w, sh.shape[1] - sx)
+        if sh_h > 0 and sh_w > 0:  # may be fully clipped at the frame's bottom/right edge
+            sh[sy : sy + sh_h, sx : sx + sh_w] = alpha[:sh_h, :sh_w]
+        sh = cv2.GaussianBlur(sh, (0, 0), sigmaX=sigma)
+        roi = out[ry1:ry2, rx1:rx2].astype(np.float32) * (1 - 0.35 * sh[..., None])
+        out[ry1:ry2, rx1:rx2] = roi.astype(np.uint8)
 
-    region = out[y : y + h, x : x + w]
-    region[:] = (
-        region * (1 - alpha[..., None]) + rgba[..., :3].astype(np.float32) * alpha[..., None]
-    )
+    a = alpha[..., None]
+    region = out[y : y + h, x : x + w].astype(np.float32)
+    blended = region * (1 - a) + rgba[..., :3].astype(np.float32) * a
+    out[y : y + h, x : x + w] = blended.astype(np.uint8)
 
     ys, xs = np.where(rgba[..., 3] > 0)
     box: Box = (
@@ -114,7 +123,7 @@ def paste(
         float(x + xs.max() + 1),
         float(y + ys.max() + 1),
     )
-    return out.astype(np.uint8), box
+    return out, box
 
 
 def find_free_spot(

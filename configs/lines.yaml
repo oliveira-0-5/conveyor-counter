@@ -1,8 +1,23 @@
-# Counting line per video, in pixel coordinates of the original frame.
-# Filled in at stage 5 (tracking and counting).
-#
-# <video_stem>:
-#   start: [x, y]
-#   end: [x, y]
-#   direction: in   # which crossing direction counts as a box passing
-{}
+# Counting line per video (pixel coordinates of the original frame).
+#   start / end : the counting segment
+#   downstream  : any point on the side boxes move TO (sets the counted direction)
+#   anchor      : point of the detection box that must cross the line
+#                 bottom_center = where the object touches the belt (stable in side views)
+# The key is the video file stem's id (text before the first '-' or '_').
+
+"5370836":
+  # Real, side view; boxes move right -> left. The line sits right of the static stack
+  # of boxes in the background (x 320-860), so those can never cross it.
+  start: [1100, 450]
+  end: [1100, 850]
+  downstream: [500, 700]
+  anchor: bottom_center
+
+"332263":
+  # 3D animation, S-shaped roller conveyor; bottom run moves right -> left.
+  # Line on the straight bottom run: on curves boxes rotate (box shape and anchor jump)
+  # and a line there would be crossed by two different runs of the S.
+  start: [400, 460]
+  end: [400, 690]
+  downstream: [200, 600]
+  anchor: bottom_center

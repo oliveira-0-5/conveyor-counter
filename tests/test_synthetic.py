@@ -83,3 +83,11 @@ def test_find_free_spot_avoids_occupied_and_respects_band() -> None:
 def test_find_free_spot_gives_up_when_full() -> None:
     rng = np.random.default_rng(0)
     assert find_free_spot((50, 50), (20, 20), [(0, 0, 50, 50)], rng, attempts=10) is None
+
+
+def test_paste_at_bottom_right_edge_with_shadow() -> None:
+    bg = np.full((60, 60, 3), 100, dtype=np.uint8)
+    rgba = _disc_cutout()
+    h, w = rgba.shape[:2]
+    out, box = paste(bg, rgba, x=60 - w, y=60 - h, shadow=True)  # shadow fully clipped
+    assert out.shape == bg.shape and box[2] <= 60 and box[3] <= 60

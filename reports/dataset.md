@@ -117,3 +117,17 @@ uv run python -m conveyor_counter.build_synthetic  # imagens -> data/processed/s
 - Os objetos podem ficar colados sobre pessoas (não anotadas) ou fora da passadeira, porque só a posição vertical é limitada.
 - Há poucas garrafas (64), porque a maioria das garrafas do COCO é pequena demais para o filtro de 60 px.
 - As caixas coladas são todas resmas do dataset 1; continua a não haver cartão castanho.
+
+## 8. Pseudo-labels automáticas (Grounding DINO -> YOLO26n)
+
+O professor é o `IDEA-Research/grounding-dino-tiny` (Apache-2.0, via Hugging Face transformers), num grupo opcional de dependências (`uv run --group teacher ...`). A demo nunca o carrega.
+
+| | Valor | Porquê |
+|---|---|---|
+| Frames | 1 em cada 3, só nos primeiros 60 % de cada vídeo de domínio | Os últimos 30 % ficam reservados para teste. Os vídeos de contagem nunca são usados, por isso continuam a ser um teste justo |
+| Prompts | "cardboard box" -> `box`; "plastic bag", "backpack", "suitcase" -> `bag` | A garrafa não tem prompt porque gerava falsos positivos |
+| Filtros | *score* >= 0,35; texto >= 0,25; área < 50 % do frame; lado >= 12 px; NMS independente da classe (IoU 0,6) | As anotações do professor são ruidosas. Caixas enormes costumam ser a passadeira ou o fundo, e o NMS impede que um objeto receba as duas classes |
+| Vídeo excluído | 10472351 | O professor anotava mal este vídeo, depois de verificado visualmente |
+| Resultado | 203 frames, 1043 objetos (`box` 523, `bag` 520) | Lista em [`dataset/pseudo_labels.csv`](dataset/pseudo_labels.csv) |
+
+As pseudo-labels entram **só no treino** (`data_pseudo.yaml`). A validação e o teste continuam a ser os de B. Limitação: não há anotação manual destes frames, por isso a qualidade das pseudo-labels foi verificada visualmente por amostragem e não medida.

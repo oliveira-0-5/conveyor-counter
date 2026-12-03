@@ -10,6 +10,8 @@ Outputs
     data/processed/data_real.yaml   train/val/test = real only       (experiment A)
     data/processed/data_mixed.yaml  train/val = real + synthetic     (experiment B)
     data/processed/data_syn_test.yaml  test = synthetic only (bag/bottle metrics)
+    data/processed/data_pseudo.yaml train = real + synthetic + auto-labelled domain
+                                    frames (experiment C; see autolabel.py)
 
 Usage:
     uv run python -m conveyor_counter.build_synthetic
@@ -144,6 +146,11 @@ def write_configs() -> None:
             [real["train"], syn["train"]], [real["val"], syn["val"]], [real["test"]]
         ),
         "data_syn_test.yaml": cfg([syn["train"]], [syn["val"]], [syn["test"]]),
+        "data_pseudo.yaml": cfg(
+            [real["train"], syn["train"], "pseudo/train/images"],
+            [real["val"], syn["val"]],
+            [real["test"]],
+        ),
     }
     for name, data in configs.items():
         (PROCESSED_DIR / name).write_text(yaml.safe_dump(data, sort_keys=False))

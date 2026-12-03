@@ -15,12 +15,16 @@ dependencies = [
     "pandas>=2.2",
     "pyyaml>=6.0",
     "albumentations>=2.0.8,<2.1",
+    "lap>=0.5.12",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.3",
     "ruff>=0.8",
+]
+teacher = [
+    "transformers>=5.25,<6",
 ]
 
 [build-system]

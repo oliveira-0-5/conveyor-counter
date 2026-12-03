@@ -3,6 +3,7 @@
 Two experiments with identical settings, only the training data differs:
     A  --data real   real Roboflow images only
     B  --data mixed  real + synthetic copy-paste images (bag / bottle / box)
+    C  --data pseudo B + domain-video frames auto-labelled by Grounding DINO
 
 Starting from COCO weights (transfer learning) instead of random init: the backbone
 already knows edges, textures and shapes, so ~140 real images are enough to adapt
@@ -86,7 +87,7 @@ def train(data: str, model_name: str, epochs: int, patience: int, batch: int) ->
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--data", choices=("real", "mixed"), required=True)
+    parser.add_argument("--data", choices=("real", "mixed", "pseudo"), required=True)
     parser.add_argument("--model", default="yolo26n.pt")
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--patience", type=int, default=25)

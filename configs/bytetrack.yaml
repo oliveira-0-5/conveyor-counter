@@ -1,0 +1,14 @@
+# ByteTrack settings for conveyor counting (Ultralytics implementation).
+# ByteTrack's key idea: match high-confidence detections first, then try to extend
+# unmatched tracks with LOW-confidence detections (a partly occluded box often drops
+# to 0.1-0.3 confidence instead of disappearing). That is what keeps ids through
+# brief occlusions, which matters for counting.
+
+tracker_type: bytetrack
+track_high_thresh: 0.25 # first-stage matching: confident detections
+track_low_thresh: 0.1 # second stage: weak detections may still extend an existing track
+new_track_thresh: 0.3 # a NEW id needs a bit more confidence than the default 0.25 (fewer ghost ids)
+track_buffer: 45 # keep a lost track ~1.5 s at 30 fps (default 30): survives longer occlusions;
+                 # too high risks re-attaching an id to a different box on a dense belt
+match_thresh: 0.8 # IoU-based association cost threshold (default)
+fuse_score: True # combine detection score with IoU when matching (default)
