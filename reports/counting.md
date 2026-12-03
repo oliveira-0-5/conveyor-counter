@@ -16,7 +16,7 @@ frame -> YOLO26n (deteção) -> ByteTrack (IDs) -> ponto de ancoragem -> LineCou
 
 | Peça | Escolha | Porquê |
 |---|---|---|
-| Tracker | ByteTrack do Ultralytics (`configs/bytetrack.yaml`) | O `supervision` 0.32 deixou de incluir o ByteTrack. O ByteTrack aproveita também as deteções de baixa confiança para manter IDs, o que ajuda em caixas parcialmente tapadas. Não precisa de modelo de *re-identification* (o BoT-SORT/DeepSORT precisa), por isso é mais leve em CPU |
+| Tracker | ByteTrack do Ultralytics (`configs/bytetrack.yaml`) | O `supervision` 0.32 deixou de incluir o ByteTrack. O ByteTrack aproveita também as deteções de baixa confiança para manter IDs, o que ajuda em caixas parcialmente tapadas. Não usa modelo de *re-identification* de aparência (o DeepSORT usa). A alternativa no Ultralytics, o BoT-SORT, acrescenta compensação do movimento da câmara, o que é desnecessário com câmara fixa e custa tempo de CPU |
 | `track_buffer` | 45 frames (1,5 s) | Mantém o ID de uma caixa que desaparece durante pouco tempo (oclusão) |
 | Ponto de ancoragem | centro da base da caixa | É o ponto que toca na passadeira, por isso a perspetiva desloca-o menos do que o centro da caixa |
 | Contagem | `LineCounter` próprio (`counting.py`) e não o `LineZone` do supervision | O `LineZone` conta todas as passagens nos dois sentidos. Uma caixa que recua e volta a passar seria contada duas vezes |
