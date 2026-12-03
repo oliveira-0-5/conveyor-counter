@@ -15,7 +15,7 @@ Os dados brutos estão em [`evaluation/`](evaluation/) e [`counting/`](counting/
 |---|---|
 | O fine-tuning vale a pena? | **Sim.** O mAP50-95 no teste real passa de 0,09 (COCO, no melhor caso) para 0,80–0,84 |
 | Qual é o melhor modelo nas caixas? | **No teste do mesmo domínio, não há diferença estatística** entre A, B e C. Fora do domínio, só o C conta corretamente o vídeo 3D |
-| A contagem é fiável? | No sintético, o F1 de eventos fica entre 0,91 e 0,96, com quase zero contagens a mais. Nos vídeos reais, o C acerta o 332263 e subconta o 5370836 por domain shift |
+| A contagem é fiável? | No sintético, o F1 de eventos fica entre 0,91 e 0,96, com quase zero contagens a mais. Nos vídeos reais, o C conta 4 das 6 caixas: acerta o 332263 (2/2) e subconta o 5370836 (2/4) por domain shift |
 | Corre em CPU em tempo real? | **Sim.** O pipeline completo corre a 29 fps em ONNX e a 43 fps em OpenVINO INT8, num vídeo de 30 fps |
 
 ## 1. Deteção: mAP no mesmo teste real
@@ -110,10 +110,12 @@ Deteções por frame, com confiança 0,25 ([`evaluation/domain_stats.csv`](evalu
 ### Vídeos reais
 | Vídeo | A | B | C | Contagem real |
 |---|---|---|---|---|
-| 332263 (3D, passadeira em S) | 0 | 1 | **2** | 2 (*slit-scan*, provisório) |
-| 5370836 (armazém) | 0 | 1 | **2** | ~4 (*slit-scan*, provisório) |
+| 332263 (3D, passadeira em S) | 0 (−2) | 1 (−1) | **2 (0)** | 2 |
+| 5370836 (armazém) | 0 (−4) | 1 (−3) | **2 (−2)** | 4 |
 
-**A contagem oficial ainda não está preenchida** em `data/raw/videos/contagens.csv`. Os valores provisórios vêm da imagem *slit-scan* da linha (etapa 5). O ficheiro `evaluation/real_counts.csv` calcula o erro automaticamente quando a contagem for preenchida. No 5370836, as caixas em falta são pequenas e não são detetadas em nenhum frame. Ver a análise em [`counting.md`](counting.md#4-vídeos-reais-verificação-qualitativa).
+Entre parênteses está o erro. A contagem real foi feita à mão, frame a frame junto à linha, e confirmada pelo *slit-scan*. Está em `data/raw/videos/contagens.csv`, com notas por objeto. **Regra usada:** conta-se uma caixa se o cartão for visível. Não contam os sacos, o saco desportivo e uma embalagem embrulhada em plástico sem cartão visível (~12,5 s no 5370836). Se essa embalagem contasse, a contagem real seria 5. É um caso de fronteira da definição e não do modelo.
+
+**Erro total nos 2 vídeos (6 caixas): A −6, B −4, C −2.** No 5370836, as duas caixas que o C não conta (a pequena castanha aos ~5 s e a pequena "FRAGILE" aos ~9 s) não são detetadas em nenhum frame. São caixas pequenas e diferentes das do treino (domain shift). Não é um problema do tracking nem da posição da linha. Ver [`counting.md`](counting.md#4-vídeos-reais-verificação-qualitativa).
 
 ### Clips sintéticos (ground truth exato; detalhe em `counting.md`)
 | Modelo | Real | Contado | TP | FP | FN | F1 eventos |

@@ -95,9 +95,9 @@ Outras estatísticas calculadas: total, caixas/min, intervalo médio e desvio en
 | Vídeo | Contagem (C) | Verificação | Notas |
 |---|---|---|---|
 | 332263 (3D, S) | 2 (1,9 s e 4,5 s) | Uma imagem *slit-scan* da coluna da linha mostra **2** passagens (~1,8 s e ~4,3 s) | Correto. A e B contam 0 e 1 |
-| 5370836 (armazém) | 2 (1,4 s e 10,6 s) | O *slit-scan* sugere **~4** caixas de cartão (mais uma embalagem embrulhada ambígua) | **Subcontagem.** A e B contam 0 e 1 |
+| 5370836 (armazém) | 2 (1,4 s e 10,6 s) | Contagem manual: **4** caixas de cartão. Não conta uma embalagem embrulhada em plástico sem cartão visível | **Subcontagem.** A e B contam 0 e 1 |
 
-Um *slit-scan* junta a coluna de píxeis da linha de todos os frames numa só imagem: cada objeto que passa aparece uma vez, com a posição ao longo do tempo. Serve para contar passagens a olho sem ver o vídeo frame a frame. A contagem oficial fica em `data/raw/videos/contagens.csv`, preenchida à mão.
+Um *slit-scan* junta a coluna de píxeis da linha de todos os frames numa só imagem: cada objeto que passa aparece uma vez, com a posição ao longo do tempo. Serve para contar passagens a olho sem ver o vídeo frame a frame. A contagem oficial, feita à mão frame a frame com notas por objeto, está em `data/raw/videos/contagens.csv`.
 
 **Porque falha no 5370836:** vi os frames anotados nos instantes das passagens. As caixas perdidas (uma caixa pequena aos ~5 s e outra caixa pequena com etiqueta vermelha aos ~9 s) **não são detetadas em nenhum frame**. Não é um problema do tracking nem da linha: as caixas são pequenas e diferentes das do treino (*domain shift*). Baixar a confiança de 0,25 para 0,10 não muda a contagem em nenhum modelo. Não afinei limiares neste vídeo: são 17 s e seria otimizar no conjunto de teste.
 

@@ -56,7 +56,8 @@ TP_COLOR, FP_COLOR, FN_COLOR = (224, 125, 37), (48, 48, 230), (0, 200, 255)
 def read_hand_counts() -> dict[str, float]:
     if not GROUND_TRUTH_COUNTS.exists():
         return {}
-    df = pd.read_csv(GROUND_TRUTH_COUNTS).dropna()
+    # utf-8-sig: the file is edited in Excel, which adds a BOM; extra columns (notes) allowed
+    df = pd.read_csv(GROUND_TRUTH_COUNTS, encoding="utf-8-sig").dropna(subset=["contagem_real"])
     return {
         video_id_from_name(str(v)): float(c)
         for v, c in zip(df.video, df.contagem_real, strict=True)
