@@ -45,3 +45,6 @@ reports/evaluation/real_counts/
 reports/evaluation/cpu_pipeline/
 
 !models/yolo26n_pseudo.onnx
+
+# Local notes, not part of the project
+docs/publicar.md

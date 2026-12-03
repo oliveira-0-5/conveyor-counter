@@ -1,7 +1,7 @@
 """Streamlit demo: count boxes crossing a line, with operational alerts and statistics.
 
 Run locally:      uv run streamlit run demo/app.py
-Deploy:           see docs/publicar.md (demo/requirements.txt installs a CPU-only stack)
+Deploy:           demo/requirements.txt installs a CPU-only stack (entrypoint: demo/app.py)
 
 The app only does UI; all logic lives in the conveyor_counter package (tested), and the
 counting is the same pipeline that was evaluated in stages 5 and 6, with the ONNX model.

@@ -11,7 +11,7 @@ Deteção, seguimento (*tracking*) e contagem de caixas que atravessam uma linha
 - A contagem em clips sintéticos com ground truth exato atinge um **F1 de eventos de 0,91–0,96**, com 3 contagens a mais em 321.
 - Nos vídeos reais, o melhor modelo conta **4 das 6 caixas** (2/2 e 2/4). As que falham são caixas pequenas, que o modelo nunca viu em treino (domain shift).
 - O pipeline completo corre em **CPU em tempo real**: 29 fps em ONNX e 43 fps em OpenVINO INT8, num vídeo de 30 fps.
-- Há uma **demo em Streamlit** com exemplos já processados e upload de vídeos ([como publicar](docs/publicar.md)).
+- Há uma **demo em Streamlit** com exemplos já processados e upload de vídeos.
 
 ## Problema
 
@@ -205,7 +205,7 @@ demo/                   demo Streamlit (app.py e requirements.txt só para CPU)
 configs/                linha de contagem por vídeo, configuração do ByteTrack, Label Studio
 src/conveyor_counter/   código (dados, treino, pipeline, contagem, alertas, avaliação)
 tests/                  89 testes (pytest): contagem, divisão, alertas, avaliação, demo
-docs/                   guia de anotação, como publicar a demo
+docs/                   guia de anotação
 reports/                relatórios por etapa, métricas (CSV) e figuras
 data/samples/           exemplos já processados para a demo (única pasta de dados no Git)
 models/                 só o modelo ONNX da demo está no Git
