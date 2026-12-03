@@ -3,3 +3,12 @@ maxUploadSize = 50  # MB; clips are limited to 15 s anyway
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#257de0"  # same blue as the rate chart's bars
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f6fa"
+textColor = "#1d2330"
+borderColor = "#e3e7ee"
+baseRadius = "large"
