@@ -1,0 +1,27 @@
+image,gt,tp,fp,fn,fp_detail
+cnv_boxes_mp4-0036_jpg.rf.caed2480e404a1,1,1,0,0,
+cnv_boxes_mp4-0037_jpg.rf.34bea9da5a28cc,1,1,0,0,
+cnv_boxes_mp4-0039_jpg.rf.1823d03ef4d80e,2,2,1,0,box 0.52
+frame_01716_jpg.rf.85f1e6e984691b86f89fc,1,1,0,0,
+frame_01717_jpg.rf.bebbbd67523d81597b26b,1,1,0,0,
+frame_01719_jpg.rf.2a667dccde61bdf2266c4,1,1,0,0,
+frame_01720_jpg.rf.f7598e2249c5a908c5dc3,1,1,0,0,
+frame_01724_jpg.rf.a5ea872930ffc7729c464,1,1,1,0,box 0.46
+frame_01739_jpg.rf.db09c075801599c0673ef,1,1,0,0,
+frame_01745_jpg.rf.5c9bd7e4041429810927b,1,1,0,0,
+frame_01757_jpg.rf.b4e6669baba09594fb0fe,1,1,0,0,
+frame_01770_jpg.rf.6bcfd0f50709f5876e5d1,1,1,0,0,
+frame_01933_jpg.rf.8cbe0578f81590c321b14,1,1,0,0,
+frame_01954_jpg.rf.783e373aff9766cb7da70,1,1,1,0,bag 0.61
+frame_01955_jpg.rf.3e783df8000c1fe912c59,1,1,1,0,bag 0.60
+frame_01970_jpg.rf.a0677e2313e1944685374,1,1,0,0,
+frame_01978_jpg.rf.00eb4e7036d840a8530de,1,1,1,0,bag 0.81
+frame_01980_jpg.rf.f30337c5cc476d15fd83d,1,1,1,0,bag 0.50
+frame_01987_jpg.rf.e7c8953b2af8a685503d4,1,1,1,0,bag 0.43
+frame_01992_jpg.rf.c767f28e430b4a81ab611,1,0,2,1,box 0.77; box 0.70
+frame_01999_jpg.rf.ac4f2737c2037262bfff7,1,1,1,0,bag 0.35
+frame_02009_jpg.rf.dd9f48152df9cfa9ea9db,1,1,0,0,
+frame_02011_jpg.rf.9fa678eecabb0bb32b90f,1,1,0,0,
+frame_02014_jpg.rf.bbd962ed7d4b5a6ce8a2e,1,1,2,0,bag 0.68; bag 0.44
+Screenshot-from-2025-08-13-18-25-01_png.,1,1,2,0,bag 0.54; bag 0.30
+Screenshot-from-2025-08-13-18-25-10_png.,1,1,1,0,bag 0.50

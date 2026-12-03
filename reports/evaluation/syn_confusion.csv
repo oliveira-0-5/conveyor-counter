@@ -1,0 +1,9 @@
+model,real,prev_box,prev_bag,prev_bottle,prev_nada
+B_mixed,box,66,4,0,1
+B_mixed,bag,0,38,1,1
+B_mixed,bottle,0,0,35,0
+B_mixed,fundo,3,2,4,0
+C_pseudo,box,67,1,0,3
+C_pseudo,bag,0,37,1,2
+C_pseudo,bottle,0,1,31,3
+C_pseudo,fundo,8,23,5,0

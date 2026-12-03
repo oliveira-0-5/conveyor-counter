@@ -94,11 +94,12 @@ def process_video(
     conf: float = 0.25,
     count_classes: set[str] | None = frozenset({"box"}),
     write_video: bool = True,
+    device: str | None = None,
 ) -> RunResult:
     info = get_video_info(video)
     vid = video_id(video)
     out_dir.mkdir(parents=True, exist_ok=True)
-    model = YOLO(str(model_path))
+    model = YOLO(str(model_path), task="detect")  # task needed for exported (ONNX/OpenVINO) models
     names = model.names
     counter = LineCounter(line.start, line.end, line.downstream, count_classes=count_classes)
     tracks: dict[int, TrackLog] = {}
@@ -125,6 +126,7 @@ def process_video(
         tracker=str(TRACKER_CFG),
         persist=True,
         verbose=False,
+        device=device,
     )
     n = 0
     for idx, result in enumerate(stream):

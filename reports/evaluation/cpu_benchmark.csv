@@ -1,0 +1,5 @@
+formato,tamanho_mb,latencia_mediana_ms,latencia_p90_ms,fps_detecao,map50_95_real_test,map50_95_syn_test,fps_pipeline,contagem_5370836
+PyTorch FP32,5.5,34.7,41.5,28.8,0.829,0.808,23.5,2
+ONNX FP32,9.9,29.0,32.8,34.4,0.862,0.821,29.0,2
+OpenVINO FP32,10.0,28.8,36.9,34.8,0.862,0.821,29.5,2
+OpenVINO INT8,3.3,18.1,22.2,55.1,0.864,0.809,43.2,2

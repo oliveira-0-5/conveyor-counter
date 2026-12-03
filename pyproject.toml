@@ -16,12 +16,19 @@ dependencies = [
     "pyyaml>=6.0",
     "albumentations>=2.0.8,<2.1",
     "lap>=0.5.12",
+    "onnxruntime>=1.32,<1.33",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.3",
     "ruff>=0.8",
+]
+export = [
+    "nncf>=3.5,<3.6",
+    "onnx>=1.23,<1.24",
+    "onnxslim>=0.1.99,<0.2",
+    "openvino>=2026.5,<2026.6",
 ]
 teacher = [
     "transformers>=5.25,<6",

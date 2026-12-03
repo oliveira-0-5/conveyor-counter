@@ -1,0 +1,15 @@
+split,model,mode,images,objects,map50,map50_95,map50_95_small,map50_95_medium,map50_95_large,ci_low,ci_high,ap_box,ap_bag,ap_bottle
+real_test,COCO,agnostic,26,27,0.114,0.088,-1,-1.0,0.09,0.053,0.171,,,
+real_test,A_real,per_class,26,27,0.995,0.804,-1,-1.0,0.804,0.747,0.859,0.804,,
+real_test,A_real,agnostic,26,27,0.995,0.804,-1,-1.0,0.804,0.747,0.859,,,
+real_test,B_mixed,per_class,26,27,0.989,0.844,-1,-1.0,0.844,0.779,0.899,0.844,,
+real_test,B_mixed,agnostic,26,27,0.982,0.84,-1,-1.0,0.84,0.776,0.896,,,
+real_test,C_pseudo,per_class,26,27,0.969,0.829,-1,-1.0,0.829,0.744,0.902,0.829,,
+real_test,C_pseudo,agnostic,26,27,0.938,0.811,-1,-1.0,0.811,0.71,0.893,,,
+syn_test,COCO,agnostic,52,146,0.419,0.354,-1,0.03,0.358,,,,,
+syn_test,A_real,per_class,52,146,0.332,0.264,-1,0.0,0.264,,,0.792,0.0,0.0
+syn_test,A_real,agnostic,52,146,0.553,0.426,-1,0.177,0.428,,,,,
+syn_test,B_mixed,per_class,52,146,0.964,0.81,-1,0.454,0.816,,,0.847,0.775,0.807
+syn_test,B_mixed,agnostic,52,146,0.982,0.832,-1,0.454,0.839,,,,,
+syn_test,C_pseudo,per_class,52,146,0.946,0.808,-1,0.602,0.814,,,0.848,0.781,0.794
+syn_test,C_pseudo,agnostic,52,146,0.966,0.834,-1,0.483,0.84,,,,,

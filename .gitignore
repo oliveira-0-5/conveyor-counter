@@ -41,3 +41,5 @@ Thumbs.db
 # Counting runs: keep events/tracks/scores, not raw per-frame positions or sweeps
 reports/counting/**/*_positions.csv
 reports/counting/line_sweep/
+reports/evaluation/real_counts/
+reports/evaluation/cpu_pipeline/
