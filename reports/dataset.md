@@ -76,3 +76,44 @@ Para cada caixa da validação e do teste, procurou-se a caixa do treino com o r
 | 10472351 | Caixas pequenas dentro de cestos azuis | Desfocagem forte, oclusão pelo cesto |
 
 Não aparecem pessoas nestes vídeos.
+
+## 7. Dados sintéticos (copy-paste) para as classes `bag` e `bottle`
+
+Reproduzir:
+```bash
+uv run python -m conveyor_counter.cutouts          # recortes -> data/processed/cutouts
+uv run python -m conveyor_counter.build_synthetic  # imagens -> data/processed/synthetic
+```
+
+**Recortes com contorno exato:**
+
+| Classe | Origem | Treino | Val | Teste |
+|---|---|---|---|---|
+| `bag` | COCO val2017: `suitcase`, `handbag`, `backpack` | 122 | 25 | 24 |
+| `bottle` | COCO val2017: `bottle` | 43 | 10 | 11 |
+| `box` | Polígonos do dataset 1 | 78 | 8 | 16 |
+
+**Filtros do COCO:** um só polígono (vários pedaços indicam que o objeto está tapado), pelo menos 60 px de lado, sem tocar na borda da imagem e com o polígono a ocupar pelo menos 45 % do retângulo. As imagens do COCO são divididas 70/15/15 com o mesmo algoritmo por grupos, por isso dois objetos da mesma foto nunca ficam em conjuntos diferentes.
+
+**Geração:** cada imagem real dá origem a 2 variantes, com 1 a 3 objetos colados de recortes **do mesmo conjunto**.
+- O tamanho segue a altura mediana das caixas reais da imagem: caixas a 0,8–1,2×, sacos a 0,6–1,1× e garrafas a 0,5–0,9×.
+- A posição fica na faixa vertical onde estão as caixas reais, com sobreposição máxima de IoU 0,05.
+- Três técnicas de realismo: bordas suavizadas, brilho ajustado ao fundo e sombra suave.
+
+| | Treino | Val | Teste |
+|---|---|---|---|
+| Imagens sintéticas | 278 | 78 | 52 |
+| `bag` colados | 215 | 57 | 40 |
+| `bottle` colados | 184 | 51 | 35 |
+| `box` colados | 85 | 22 | 17 |
+
+**Configurações de treino:**
+- `data_real.yaml`: só imagens reais (experiência A).
+- `data_mixed.yaml`: imagens reais e sintéticas no treino e na validação (experiência B). O teste é o mesmo teste real de A, o que torna a comparação justa.
+- `data_syn_test.yaml`: teste só sintético, para medir `bag` e `bottle`.
+
+**Limitações:**
+- **As métricas de `bag` e `bottle` são medidas em imagens sintéticas.** Não há sacos ou garrafas anotados em imagens reais de passadeiras. O único teste real é qualitativo: os sacos dos vídeos 5370836 e 5903898.
+- Os objetos podem ficar colados sobre pessoas (não anotadas) ou fora da passadeira, porque só a posição vertical é limitada.
+- Há poucas garrafas (64), porque a maioria das garrafas do COCO é pequena demais para o filtro de 60 px.
+- As caixas coladas são todas resmas do dataset 1; continua a não haver cartão castanho.

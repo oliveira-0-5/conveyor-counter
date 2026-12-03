@@ -22,6 +22,14 @@ Nenhum vídeo ou imagem está no repositório (exceto uma amostra pequena em `da
 - **box_conveyor:** 193 imagens de 2 câmaras de videovigilância de uma fábrica de papel, com 6 classes de produto agrupadas numa só, `box`.
 - **count:** 71 imagens, que correspondem a 27 frames únicos de um vídeo promocional de um fabricante de equipamento industrial. As imagens deste dataset **não são mostradas** neste repositório nem na demo, porque contêm a marca de terceiros sobreposta ao vídeo. São usadas só para treino e avaliação.
 
+### Recortes para dados sintéticos
+
+| Dataset | Uso | Licença | Link |
+|---|---|---|---|
+| COCO 2017 (val) | Recortes de sacos, malas, mochilas e garrafas, colados sobre as imagens reais (classes `bag` e `bottle`) | Anotações: CC BY 4.0. Imagens: licenças do Flickr indicadas por imagem | <https://cocodataset.org> |
+
+As imagens do COCO só são usadas para gerar dados de treino; não são redistribuídas.
+
 Depois de remover duplicados e refazer a divisão por grupos, sem fugas entre conjuntos, ficam 139/39/26 imagens de treino/validação/teste. Detalhes em [`reports/dataset.md`](reports/dataset.md).
 
 **Privacidade:** o dataset box_conveyor mostra trabalhadores da fábrica. Qualquer imagem dele publicada aqui tem as pessoas desfocadas.

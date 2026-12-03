@@ -1,0 +1,338 @@
+path,class,split,source
+train/box/rf_frame_00467_jpg.rf.4e20a_0.png,box,train,box_conveyor:frame_00467_jpg.rf.4e20a0a3f44a2a1a8419ff0a28b5c82f.jpg:0
+train/box/rf_frame_00469_jpg.rf.50a86_0.png,box,train,box_conveyor:frame_00469_jpg.rf.50a867237762c618540fa9f71ccf5535.jpg:0
+train/box/rf_frame_00470_jpg.rf.40457_0.png,box,train,box_conveyor:frame_00470_jpg.rf.4045705ff44b2768a9bf4f478eb63d24.jpg:0
+train/box/rf_frame_00512_jpg.rf.4f324_0.png,box,train,box_conveyor:frame_00512_jpg.rf.4f324889ebd80ae5bd4f7076996df9ff.jpg:0
+train/box/rf_frame_00573_jpg.rf.0116b_0.png,box,train,box_conveyor:frame_00573_jpg.rf.0116b63f44bfa0d6849e3edcd75de24c.jpg:0
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-29-02_png.rf.7752d172e021da23c6b801f8337a65fa.jpg:1
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-29-18_png.rf.e8a3bf8cfd73575ceba214a66a5825c9.jpg:1
+val/box/rf_frame_00074_jpg.rf.36921_0.png,box,val,box_conveyor:frame_00074_jpg.rf.36921e05129266954b8cf02c3de90e68.jpg:0
+val/box/rf_frame_00084_jpg.rf.44e8f_0.png,box,val,box_conveyor:frame_00084_jpg.rf.44e8f3daece7273151bc7f7bfceec0f3.jpg:0
+val/box/rf_frame_00093_jpg.rf.eae04_0.png,box,val,box_conveyor:frame_00093_jpg.rf.eae044cabd01ad1229876cbcf055030e.jpg:0
+val/box/rf_frame_00097_jpg.rf.141d9_0.png,box,val,box_conveyor:frame_00097_jpg.rf.141d9682189a6b1e9cdadd2cc5ae0d22.jpg:0
+val/box/rf_frame_00098_jpg.rf.b4168_0.png,box,val,box_conveyor:frame_00098_jpg.rf.b4168d6387e3802301295e07e0f1b3aa.jpg:0
+val/box/rf_frame_00103_jpg.rf.d44e8_0.png,box,val,box_conveyor:frame_00103_jpg.rf.d44e87f4dff0b43c8a9da544c26e1fd5.jpg:0
+train/box/rf_frame_00461_jpg.rf.0581a_0.png,box,train,box_conveyor:frame_00461_jpg.rf.0581a36169cb1b9a095f88cd95c606c5.jpg:0
+train/box/rf_frame_00463_jpg.rf.71c63_0.png,box,train,box_conveyor:frame_00463_jpg.rf.71c63174c72c0b4366472f573b82ab31.jpg:0
+train/box/rf_frame_00474_jpg.rf.d2f40_0.png,box,train,box_conveyor:frame_00474_jpg.rf.d2f4043cbd11a050b544bca249a3f175.jpg:0
+train/box/rf_frame_00476_jpg.rf.6d5a0_0.png,box,train,box_conveyor:frame_00476_jpg.rf.6d5a07461e713210600fd2a5845ff719.jpg:0
+train/box/rf_frame_00481_jpg.rf.0c66b_0.png,box,train,box_conveyor:frame_00481_jpg.rf.0c66b98be49def6d9acd3d3e3fd562c6.jpg:0
+train/box/rf_frame_00491_jpg.rf.a7b48_0.png,box,train,box_conveyor:frame_00491_jpg.rf.a7b481139a0b37eb8b2f4629ed755b28.jpg:0
+train/box/rf_frame_00497_jpg.rf.ce9ab_0.png,box,train,box_conveyor:frame_00497_jpg.rf.ce9ab830f53caa57fb09d7f0ec0cca63.jpg:0
+train/box/rf_frame_00503_jpg.rf.8e683_0.png,box,train,box_conveyor:frame_00503_jpg.rf.8e68352d8125229cc740169a3b69b6a8.jpg:0
+train/box/rf_frame_00513_jpg.rf.81af7_0.png,box,train,box_conveyor:frame_00513_jpg.rf.81af71d6df312b740c8f706dd8732158.jpg:0
+train/box/rf_frame_00514_jpg.rf.9c6c3_0.png,box,train,box_conveyor:frame_00514_jpg.rf.9c6c3a66fe8bf0bf56f2ca1863f1e650.jpg:0
+train/box/rf_frame_00518_jpg.rf.348f5_0.png,box,train,box_conveyor:frame_00518_jpg.rf.348f56aca25eaf69740519c917740adf.jpg:0
+train/box/rf_frame_00524_jpg.rf.7dce5_0.png,box,train,box_conveyor:frame_00524_jpg.rf.7dce546d8a440411f2c7e8b296c2f7b0.jpg:0
+train/box/rf_frame_00525_jpg.rf.1fb8d_0.png,box,train,box_conveyor:frame_00525_jpg.rf.1fb8d32928e04aa6aa73c418d9ebb2f1.jpg:0
+train/box/rf_frame_00526_jpg.rf.001f8_1.png,box,train,box_conveyor:frame_00526_jpg.rf.001f8bfccdca8f2a9840c351918619e2.jpg:1
+train/box/rf_frame_00528_jpg.rf.0cc28_0.png,box,train,box_conveyor:frame_00528_jpg.rf.0cc280d7a9a6c0632516b199c8299288.jpg:0
+train/box/rf_frame_00531_jpg.rf.cb85a_0.png,box,train,box_conveyor:frame_00531_jpg.rf.cb85a1ffe07fd8e002cc080c25f05565.jpg:0
+train/box/rf_frame_00532_jpg.rf.b84f6_0.png,box,train,box_conveyor:frame_00532_jpg.rf.b84f6d8a77062601081daf703d10803d.jpg:0
+train/box/rf_frame_00533_jpg.rf.3c2b6_0.png,box,train,box_conveyor:frame_00533_jpg.rf.3c2b608eb3e9971b00a5dd5d4a0b6afa.jpg:0
+train/box/rf_frame_00537_jpg.rf.5d839_0.png,box,train,box_conveyor:frame_00537_jpg.rf.5d83950496659aa884baa001886c4132.jpg:0
+train/box/rf_frame_00544_jpg.rf.1fbab_0.png,box,train,box_conveyor:frame_00544_jpg.rf.1fbab190dfd7aef2dc04094088c25308.jpg:0
+train/box/rf_frame_00547_jpg.rf.043f5_0.png,box,train,box_conveyor:frame_00547_jpg.rf.043f52eee4594027adb197e7a3e7508c.jpg:0
+train/box/rf_frame_00551_jpg.rf.36fb7_0.png,box,train,box_conveyor:frame_00551_jpg.rf.36fb718891d7bc9ead24481c89920ea3.jpg:0
+train/box/rf_frame_00558_jpg.rf.4352e_0.png,box,train,box_conveyor:frame_00558_jpg.rf.4352ee5e46ae2cd441d1e4172d90574e.jpg:0
+train/box/rf_frame_00563_jpg.rf.32ef7_0.png,box,train,box_conveyor:frame_00563_jpg.rf.32ef723fb7884926963312630499ab86.jpg:0
+train/box/rf_frame_00564_jpg.rf.514fa_0.png,box,train,box_conveyor:frame_00564_jpg.rf.514fa95280e3adbbb345f83c35fc13db.jpg:0
+train/box/rf_frame_00566_jpg.rf.f40ea_0.png,box,train,box_conveyor:frame_00566_jpg.rf.f40ea2e8851922da6d1b076eae708525.jpg:0
+train/box/rf_frame_00570_jpg.rf.e4247_0.png,box,train,box_conveyor:frame_00570_jpg.rf.e4247555c918523a8741d33d6d94035b.jpg:0
+train/box/rf_frame_00689_jpg.rf.ffa24_0.png,box,train,box_conveyor:frame_00689_jpg.rf.ffa24180d66effa41d182479d6e0b3cc.jpg:0
+train/box/rf_frame_00691_jpg.rf.28c8b_0.png,box,train,box_conveyor:frame_00691_jpg.rf.28c8b98fbb6d4f89a12345e8a28ebcd7.jpg:0
+train/box/rf_frame_00694_jpg.rf.8115b_0.png,box,train,box_conveyor:frame_00694_jpg.rf.8115b345a21a2f39712a89fdb8e07b04.jpg:0
+train/box/rf_frame_00697_jpg.rf.5ea42_0.png,box,train,box_conveyor:frame_00697_jpg.rf.5ea42fb8c0a82bb3d90d0cbec0790f06.jpg:0
+train/box/rf_frame_00699_jpg.rf.d4add_0.png,box,train,box_conveyor:frame_00699_jpg.rf.d4add7c21d932002769c58a1b9453132.jpg:0
+train/box/rf_frame_00704_jpg.rf.2f010_0.png,box,train,box_conveyor:frame_00704_jpg.rf.2f01023db9b01c8e0142aac299ea99dd.jpg:0
+train/box/rf_frame_00706_jpg.rf.5132a_0.png,box,train,box_conveyor:frame_00706_jpg.rf.5132a563c253192cdb230c5ee5032bc4.jpg:0
+train/box/rf_frame_00709_jpg.rf.c4fea_0.png,box,train,box_conveyor:frame_00709_jpg.rf.c4fea4015d4e6fc08fc1f5db10d8fdee.jpg:0
+train/box/rf_frame_00710_jpg.rf.27586_0.png,box,train,box_conveyor:frame_00710_jpg.rf.275861bd8f944dfdc314c5e09d8efe3a.jpg:0
+train/box/rf_frame_00713_jpg.rf.9942b_0.png,box,train,box_conveyor:frame_00713_jpg.rf.9942bdad318dcb87fcd836e2d0db43a5.jpg:0
+train/box/rf_frame_00718_jpg.rf.607cc_0.png,box,train,box_conveyor:frame_00718_jpg.rf.607cc9c9f3e363b111012ab07f10cf18.jpg:0
+train/box/rf_frame_00730_jpg.rf.edf79_0.png,box,train,box_conveyor:frame_00730_jpg.rf.edf79a3dd8db0b0a620b4f12dd47c004.jpg:0
+train/box/rf_frame_00756_jpg.rf.b00bd_0.png,box,train,box_conveyor:frame_00756_jpg.rf.b00bde5a584d33ccd13655a7fd9e3141.jpg:0
+train/box/rf_frame_00756_jpg.rf.b00bd_1.png,box,train,box_conveyor:frame_00756_jpg.rf.b00bde5a584d33ccd13655a7fd9e3141.jpg:1
+train/box/rf_frame_00760_jpg.rf.2118c_0.png,box,train,box_conveyor:frame_00760_jpg.rf.2118cc4093f8d8889a823bbfbae8f4f0.jpg:0
+train/box/rf_frame_00767_jpg.rf.f3e2f_0.png,box,train,box_conveyor:frame_00767_jpg.rf.f3e2f421dc4111a338520e3cc44ea12b.jpg:0
+train/box/rf_frame_00778_jpg.rf.0853b_0.png,box,train,box_conveyor:frame_00778_jpg.rf.0853b908c3947397da7cb4b85c3c7409.jpg:0
+train/box/rf_frame_00779_jpg.rf.77e67_0.png,box,train,box_conveyor:frame_00779_jpg.rf.77e67558c0a13182b6f03f40e70a8723.jpg:0
+train/box/rf_frame_00780_jpg.rf.e14e0_0.png,box,train,box_conveyor:frame_00780_jpg.rf.e14e02e553d86292f802ac7ca28962c4.jpg:0
+train/box/rf_frame_00784_jpg.rf.b3836_0.png,box,train,box_conveyor:frame_00784_jpg.rf.b38361130179ada35202d50833684c0a.jpg:0
+train/box/rf_frame_00887_jpg.rf.e7b9a_0.png,box,train,box_conveyor:frame_00887_jpg.rf.e7b9a4b71206a24c6e39dfa13d03d17a.jpg:0
+train/box/rf_frame_00893_jpg.rf.8306d_0.png,box,train,box_conveyor:frame_00893_jpg.rf.8306d69418ebfdd8e02e786da9c9656a.jpg:0
+train/box/rf_frame_01139_jpg.rf.317a9_0.png,box,train,box_conveyor:frame_01139_jpg.rf.317a9172e383c8a3d535eb7f05becd35.jpg:0
+train/box/rf_frame_01148_jpg.rf.d224e_0.png,box,train,box_conveyor:frame_01148_jpg.rf.d224e0775a590822c7d05d7e1f72641b.jpg:0
+test/box/rf_frame_01716_jpg.rf.85f1e_0.png,box,test,box_conveyor:frame_01716_jpg.rf.85f1e6e984691b86f89fcb34f96d9ae3.jpg:0
+test/box/rf_frame_01717_jpg.rf.bebbb_0.png,box,test,box_conveyor:frame_01717_jpg.rf.bebbbd67523d81597b26bdb9a3e26bab.jpg:0
+test/box/rf_frame_01719_jpg.rf.2a667_0.png,box,test,box_conveyor:frame_01719_jpg.rf.2a667dccde61bdf2266c46bffe8b8cf6.jpg:0
+test/box/rf_frame_01724_jpg.rf.a5ea8_0.png,box,test,box_conveyor:frame_01724_jpg.rf.a5ea872930ffc7729c4645b74782436c.jpg:0
+test/box/rf_frame_01739_jpg.rf.db09c_0.png,box,test,box_conveyor:frame_01739_jpg.rf.db09c075801599c0673ef89e40ea7f32.jpg:0
+test/box/rf_frame_01745_jpg.rf.5c9bd_0.png,box,test,box_conveyor:frame_01745_jpg.rf.5c9bd7e4041429810927b0f873aaa72f.jpg:0
+test/box/rf_frame_01757_jpg.rf.b4e66_0.png,box,test,box_conveyor:frame_01757_jpg.rf.b4e6669baba09594fb0fe1c416b4c6e5.jpg:0
+test/box/rf_frame_01770_jpg.rf.6bcfd_0.png,box,test,box_conveyor:frame_01770_jpg.rf.6bcfd0f50709f5876e5d1c7f7d2aa13a.jpg:0
+test/box/rf_frame_01933_jpg.rf.8cbe0_0.png,box,test,box_conveyor:frame_01933_jpg.rf.8cbe0578f81590c321b140d2f0bb9584.jpg:0
+test/box/rf_frame_01954_jpg.rf.783e3_0.png,box,test,box_conveyor:frame_01954_jpg.rf.783e373aff9766cb7da70f66f1d06a70.jpg:0
+test/box/rf_frame_01970_jpg.rf.a0677_0.png,box,test,box_conveyor:frame_01970_jpg.rf.a0677e2313e1944685374e94a4ceecfb.jpg:0
+test/box/rf_frame_01992_jpg.rf.c767f_0.png,box,test,box_conveyor:frame_01992_jpg.rf.c767f28e430b4a81ab611070cbc0993a.jpg:0
+test/box/rf_frame_01999_jpg.rf.ac4f2_0.png,box,test,box_conveyor:frame_01999_jpg.rf.ac4f2737c2037262bfff7094f28948ec.jpg:0
+test/box/rf_frame_02011_jpg.rf.9fa67_0.png,box,test,box_conveyor:frame_02011_jpg.rf.9fa678eecabb0bb32b90f3be9e272d3a.jpg:0
+test/box/rf_frame_02014_jpg.rf.bbd96_0.png,box,test,box_conveyor:frame_02014_jpg.rf.bbd962ed7d4b5a6ce8a2e84e1585bde4.jpg:0
+train/box/rf_frame_02305_jpg.rf.f3014_0.png,box,train,box_conveyor:frame_02305_jpg.rf.f30145c9ea43021d84efa01d80199a1b.jpg:0
+train/box/rf_Screenshot-from-2025-08-_0.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-23-48_png.rf.c86157ace6d72f7f60d29fa3e56ce147.jpg:0
+train/box/rf_Screenshot-from-2025-08-_0.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-23-58_png.rf.c18435e63833ec4528e1811e2bee78fb.jpg:0
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-23-58_png.rf.c18435e63833ec4528e1811e2bee78fb.jpg:1
+test/box/rf_Screenshot-from-2025-08-_0.png,box,test,box_conveyor:Screenshot-from-2025-08-13-18-25-01_png.rf.5f4f51c52cd0dffe4a7118d3af5edc38.jpg:0
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-27-23_png.rf.a7100efd476afd98f3203f90aaa2888b.jpg:1
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-27-46_png.rf.463f406c5836afc4e669718f6d63f27e.jpg:1
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-27-58_png.rf.d0a9209143089eaff01b20870684204d.jpg:1
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-28-21_png.rf.262351631e02c21ee97ca4223b9ad94b.jpg:1
+train/box/rf_Screenshot-from-2025-08-_0.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-28-28_png.rf.73ee5a6372e17a9fc0b0de302d68a583.jpg:0
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-28-28_png.rf.73ee5a6372e17a9fc0b0de302d68a583.jpg:1
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-29-11_png.rf.1bb861ae16611eb2d43b8e4d4c567e4b.jpg:1
+train/box/rf_Screenshot-from-2025-08-_2.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-29-11_png.rf.1bb861ae16611eb2d43b8e4d4c567e4b.jpg:2
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-29-27_png.rf.63793d0c6b93aad27f5be8b7e864dcfc.jpg:1
+val/box/rf_Screenshot-from-2025-08-_2.png,box,val,box_conveyor:Screenshot-from-2025-08-13-18-30-43_png.rf.ee6a9bcbaaecdd9275b26527f95ca84f.jpg:2
+val/box/rf_frame_00083_jpg.rf.f2f09_0.png,box,val,box_conveyor:frame_00083_jpg.rf.f2f094ee286853c2762f3d0b0e3e99e1.jpg:0
+train/box/rf_frame_00483_jpg.rf.3412a_0.png,box,train,box_conveyor:frame_00483_jpg.rf.3412ae660ba2af6b5311c18e5de170c7.jpg:0
+train/box/rf_frame_00519_jpg.rf.59be6_0.png,box,train,box_conveyor:frame_00519_jpg.rf.59be694992269aa90e2470bfa310f56b.jpg:0
+train/box/rf_frame_00546_jpg.rf.aaef1_0.png,box,train,box_conveyor:frame_00546_jpg.rf.aaef1f6e7d82a25014aa006248554321.jpg:0
+train/box/rf_frame_00553_jpg.rf.ee2d1_0.png,box,train,box_conveyor:frame_00553_jpg.rf.ee2d13dc6d6519d23ec4d9f3a645a26a.jpg:0
+train/box/rf_frame_00559_jpg.rf.06cf7_0.png,box,train,box_conveyor:frame_00559_jpg.rf.06cf72f8d69f816afd27bab977b182f9.jpg:0
+train/box/rf_Screenshot-from-2025-08-_0.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-28-58_png.rf.7dca9be0bf201824d8ece735e392b364.jpg:0
+train/box/rf_Screenshot-from-2025-08-_1.png,box,train,box_conveyor:Screenshot-from-2025-08-13-18-29-06_png.rf.acafdbf4726f36b528480587da200116.jpg:1
+train/bottle/coco_79459.png,bottle,train,coco:506310:79459 (bottle)
+train/bottle/coco_79571.png,bottle,train,coco:501523:79571 (bottle)
+val/bottle/coco_79735.png,bottle,val,coco:102707:79735 (bottle)
+test/bottle/coco_80989.png,bottle,test,coco:419974:80989 (bottle)
+test/bottle/coco_85826.png,bottle,test,coco:492878:85826 (bottle)
+train/bottle/coco_86538.png,bottle,train,coco:506310:86538 (bottle)
+train/bottle/coco_370177.png,bottle,train,coco:199771:370177 (bottle)
+test/bag/coco_1172995.png,bag,test,coco:414510:1172995 (handbag)
+val/bag/coco_1175122.png,bag,val,coco:292456:1175122 (handbag)
+test/bag/coco_1183153.png,bag,test,coco:233370:1183153 (suitcase)
+train/bag/coco_1186793.png,bag,train,coco:485424:1186793 (suitcase)
+train/bag/coco_1187086.png,bag,train,coco:534664:1187086 (suitcase)
+train/bag/coco_1431005.png,bag,train,coco:370486:1431005 (handbag)
+test/bag/coco_1433917.png,bag,test,coco:577932:1433917 (handbag)
+train/bag/coco_1446529.png,bag,train,coco:534664:1446529 (suitcase)
+val/bag/coco_1828178.png,bag,val,coco:441247:1828178 (backpack)
+train/bag/coco_1833130.png,bag,train,coco:144333:1833130 (handbag)
+test/bag/coco_1841780.png,bag,test,coco:168337:1841780 (suitcase)
+test/bottle/coco_1865049.png,bottle,test,coco:284623:1865049 (bottle)
+train/bottle/coco_1865077.png,bottle,train,coco:501523:1865077 (bottle)
+train/bottle/coco_1872996.png,bottle,train,coco:485424:1872996 (bottle)
+train/bag/coco_1166628.png,bag,train,coco:186449:1166628 (backpack)
+train/bag/coco_1167127.png,bag,train,coco:551794:1167127 (backpack)
+train/bag/coco_1168923.png,bag,train,coco:186449:1168923 (backpack)
+train/bag/coco_1169272.png,bag,train,coco:291791:1169272 (backpack)
+test/bag/coco_1173007.png,bag,test,coco:363840:1173007 (handbag)
+test/bag/coco_1174780.png,bag,test,coco:130826:1174780 (handbag)
+val/bag/coco_1181336.png,bag,val,coco:295713:1181336 (handbag)
+train/bag/coco_1181355.png,bag,train,coco:11511:1181355 (handbag)
+train/bag/coco_1181635.png,bag,train,coco:11511:1181635 (handbag)
+val/bag/coco_1417183.png,bag,val,coco:190236:1417183 (backpack)
+test/bag/coco_1421882.png,bag,test,coco:48924:1421882 (backpack)
+train/bag/coco_1824077.png,bag,train,coco:455716:1824077 (backpack)
+val/bag/coco_1835617.png,bag,val,coco:273132:1835617 (handbag)
+train/bag/coco_1835887.png,bag,train,coco:455716:1835887 (handbag)
+train/bag/coco_2177671.png,bag,train,coco:186449:2177671 (suitcase)
+train/bag/coco_2211675.png,bag,train,coco:291791:2211675 (handbag)
+train/bottle/coco_81599.png,bottle,train,coco:532058:81599 (bottle)
+train/bottle/coco_82188.png,bottle,train,coco:460841:82188 (bottle)
+test/bag/coco_1166503.png,bag,test,coco:76547:1166503 (backpack)
+train/bag/coco_1167823.png,bag,train,coco:492284:1167823 (backpack)
+train/bag/coco_1170627.png,bag,train,coco:153529:1170627 (backpack)
+test/bag/coco_1172714.png,bag,test,coco:401446:1172714 (handbag)
+val/bag/coco_1173364.png,bag,val,coco:246454:1173364 (handbag)
+train/bag/coco_1183842.png,bag,train,coco:84650:1183842 (suitcase)
+train/bag/coco_1185677.png,bag,train,coco:153529:1185677 (suitcase)
+train/bag/coco_1418825.png,bag,train,coco:253835:1418825 (backpack)
+train/bag/coco_1420725.png,bag,train,coco:84650:1420725 (backpack)
+train/bag/coco_1445625.png,bag,train,coco:84650:1445625 (suitcase)
+train/bag/coco_1823740.png,bag,train,coco:84650:1823740 (backpack)
+test/bag/coco_1836155.png,bag,test,coco:511076:1836155 (handbag)
+test/bottle/coco_1866481.png,bottle,test,coco:277051:1866481 (bottle)
+train/bag/coco_2078368.png,bag,train,coco:84650:2078368 (handbag)
+train/bottle/coco_87068.png,bottle,train,coco:50811:87068 (bottle)
+train/bottle/coco_89064.png,bottle,train,coco:50811:89064 (bottle)
+train/bottle/coco_90714.png,bottle,train,coco:267169:90714 (bottle)
+train/bag/coco_1163771.png,bag,train,coco:115245:1163771 (backpack)
+train/bag/coco_1164368.png,bag,train,coco:370478:1164368 (backpack)
+train/bag/coco_1165291.png,bag,train,coco:346232:1165291 (backpack)
+train/bag/coco_1165573.png,bag,train,coco:346232:1165573 (backpack)
+train/bag/coco_1165596.png,bag,train,coco:156372:1165596 (backpack)
+val/bag/coco_1166272.png,bag,val,coco:309964:1166272 (backpack)
+train/bag/coco_1168928.png,bag,train,coco:351810:1168928 (backpack)
+val/bag/coco_1169859.png,bag,val,coco:549390:1169859 (backpack)
+train/bag/coco_1171580.png,bag,train,coco:286458:1171580 (backpack)
+train/bag/coco_1171589.png,bag,train,coco:230993:1171589 (backpack)
+train/bag/coco_1173021.png,bag,train,coco:23023:1173021 (handbag)
+train/bag/coco_1174915.png,bag,train,coco:360137:1174915 (handbag)
+val/bag/coco_1176569.png,bag,val,coco:554579:1176569 (handbag)
+val/bag/coco_1177004.png,bag,val,coco:520832:1177004 (handbag)
+train/bag/coco_1177917.png,bag,train,coco:301867:1177917 (handbag)
+train/bag/coco_1178519.png,bag,train,coco:329041:1178519 (handbag)
+train/bag/coco_1179513.png,bag,train,coco:341469:1179513 (handbag)
+train/bag/coco_1180594.png,bag,train,coco:341469:1180594 (handbag)
+test/bag/coco_1181495.png,bag,test,coco:356427:1181495 (handbag)
+val/bag/coco_1182753.png,bag,val,coco:116439:1182753 (handbag)
+train/bag/coco_1182773.png,bag,train,coco:475678:1182773 (suitcase)
+test/bag/coco_1182858.png,bag,test,coco:34139:1182858 (suitcase)
+test/bag/coco_1183233.png,bag,test,coco:526728:1183233 (suitcase)
+train/bag/coco_1183406.png,bag,train,coco:417249:1183406 (suitcase)
+train/bag/coco_1183482.png,bag,train,coco:351810:1183482 (suitcase)
+train/bag/coco_1183559.png,bag,train,coco:23023:1183559 (suitcase)
+test/bag/coco_1183593.png,bag,test,coco:389315:1183593 (suitcase)
+val/bag/coco_1183605.png,bag,val,coco:112110:1183605 (suitcase)
+train/bag/coco_1183670.png,bag,train,coco:286458:1183670 (suitcase)
+test/bag/coco_1183984.png,bag,test,coco:172617:1183984 (suitcase)
+train/bag/coco_1183994.png,bag,train,coco:370478:1183994 (suitcase)
+train/bag/coco_1184041.png,bag,train,coco:312421:1184041 (suitcase)
+train/bag/coco_1184273.png,bag,train,coco:359855:1184273 (suitcase)
+train/bag/coco_1184502.png,bag,train,coco:475678:1184502 (suitcase)
+train/bag/coco_1184857.png,bag,train,coco:308328:1184857 (suitcase)
+train/bag/coco_1185290.png,bag,train,coco:475678:1185290 (suitcase)
+val/bag/coco_1185439.png,bag,val,coco:358525:1185439 (suitcase)
+val/bag/coco_1185557.png,bag,val,coco:265108:1185557 (suitcase)
+val/bag/coco_1185758.png,bag,val,coco:190753:1185758 (suitcase)
+train/bag/coco_1185843.png,bag,train,coco:475678:1185843 (suitcase)
+val/bag/coco_1185940.png,bag,val,coco:440507:1185940 (suitcase)
+train/bag/coco_1185948.png,bag,train,coco:437351:1185948 (suitcase)
+train/bag/coco_1186006.png,bag,train,coco:453001:1186006 (suitcase)
+train/bag/coco_1186053.png,bag,train,coco:341469:1186053 (suitcase)
+val/bag/coco_1186360.png,bag,val,coco:112626:1186360 (suitcase)
+val/bag/coco_1186373.png,bag,val,coco:350019:1186373 (suitcase)
+train/bag/coco_1186476.png,bag,train,coco:201418:1186476 (suitcase)
+train/bag/coco_1186533.png,bag,train,coco:453860:1186533 (suitcase)
+train/bag/coco_1186825.png,bag,train,coco:115245:1186825 (suitcase)
+train/bag/coco_1186837.png,bag,train,coco:453860:1186837 (suitcase)
+train/bag/coco_1187039.png,bag,train,coco:329041:1187039 (suitcase)
+train/bag/coco_1187055.png,bag,train,coco:184611:1187055 (suitcase)
+train/bag/coco_1187160.png,bag,train,coco:9891:1187160 (suitcase)
+train/bag/coco_1187319.png,bag,train,coco:55150:1187319 (suitcase)
+train/bag/coco_1187372.png,bag,train,coco:475678:1187372 (suitcase)
+train/bag/coco_1187405.png,bag,train,coco:115245:1187405 (suitcase)
+train/bag/coco_1187947.png,bag,train,coco:475678:1187947 (suitcase)
+train/bag/coco_1188282.png,bag,train,coco:201418:1188282 (suitcase)
+train/bag/coco_1416805.png,bag,train,coco:9891:1416805 (backpack)
+train/bag/coco_1419838.png,bag,train,coco:115245:1419838 (backpack)
+train/bag/coco_1434027.png,bag,train,coco:377368:1434027 (handbag)
+test/bag/coco_1443941.png,bag,test,coco:47819:1443941 (suitcase)
+train/bag/coco_1444423.png,bag,train,coco:179174:1444423 (suitcase)
+train/bag/coco_1444692.png,bag,train,coco:9891:1444692 (suitcase)
+train/bag/coco_1445317.png,bag,train,coco:26941:1445317 (suitcase)
+train/bag/coco_1445592.png,bag,train,coco:351810:1445592 (suitcase)
+val/bag/coco_1445609.png,bag,val,coco:80340:1445609 (suitcase)
+train/bag/coco_1446218.png,bag,train,coco:115245:1446218 (suitcase)
+train/bag/coco_1446311.png,bag,train,coco:475678:1446311 (suitcase)
+train/bag/coco_1446679.png,bag,train,coco:341469:1446679 (suitcase)
+train/bag/coco_1446807.png,bag,train,coco:451308:1446807 (suitcase)
+train/bag/coco_1446824.png,bag,train,coco:475678:1446824 (suitcase)
+val/bag/coco_1446867.png,bag,val,coco:114049:1446867 (suitcase)
+train/bag/coco_1446996.png,bag,train,coco:475678:1446996 (suitcase)
+train/bag/coco_1447020.png,bag,train,coco:475678:1447020 (suitcase)
+train/bag/coco_1447368.png,bag,train,coco:341469:1447368 (suitcase)
+train/bag/coco_1447551.png,bag,train,coco:179174:1447551 (suitcase)
+train/bag/coco_1447555.png,bag,train,coco:451308:1447555 (suitcase)
+train/bag/coco_1447632.png,bag,train,coco:341469:1447632 (suitcase)
+train/bag/coco_1447650.png,bag,train,coco:341469:1447650 (suitcase)
+train/bag/coco_1447701.png,bag,train,coco:451308:1447701 (suitcase)
+train/bag/coco_1447719.png,bag,train,coco:451308:1447719 (suitcase)
+train/bag/coco_1447747.png,bag,train,coco:451308:1447747 (suitcase)
+train/bag/coco_1447760.png,bag,train,coco:451308:1447760 (suitcase)
+train/bag/coco_1447771.png,bag,train,coco:451308:1447771 (suitcase)
+train/bag/coco_1828119.png,bag,train,coco:55150:1828119 (backpack)
+train/bag/coco_1834177.png,bag,train,coco:22192:1834177 (handbag)
+train/bag/coco_1835589.png,bag,train,coco:143961:1835589 (handbag)
+train/bag/coco_1842002.png,bag,train,coco:26941:1842002 (suitcase)
+test/bag/coco_1842139.png,bag,test,coco:445722:1842139 (suitcase)
+train/bag/coco_1842714.png,bag,train,coco:437351:1842714 (suitcase)
+test/bag/coco_1842764.png,bag,test,coco:81061:1842764 (suitcase)
+train/bag/coco_1842951.png,bag,train,coco:437351:1842951 (suitcase)
+train/bag/coco_1843195.png,bag,train,coco:184611:1843195 (suitcase)
+train/bag/coco_1844202.png,bag,train,coco:26941:1844202 (suitcase)
+train/bag/coco_1844281.png,bag,train,coco:26941:1844281 (suitcase)
+train/bag/coco_1844305.png,bag,train,coco:26941:1844305 (suitcase)
+train/bag/coco_1844417.png,bag,train,coco:26941:1844417 (suitcase)
+test/bag/coco_2211271.png,bag,test,coco:253742:2211271 (handbag)
+test/bottle/coco_83672.png,bottle,test,coco:79651:83672 (bottle)
+train/bottle/coco_83858.png,bottle,train,coco:166426:83858 (bottle)
+val/bag/coco_1167376.png,bag,val,coco:30504:1167376 (backpack)
+test/bag/coco_1825570.png,bag,test,coco:157928:1825570 (backpack)
+train/bottle/coco_78676.png,bottle,train,coco:527784:78676 (bottle)
+train/bottle/coco_80410.png,bottle,train,coco:527784:80410 (bottle)
+train/bottle/coco_80676.png,bottle,train,coco:463527:80676 (bottle)
+train/bottle/coco_81365.png,bottle,train,coco:463527:81365 (bottle)
+train/bottle/coco_85586.png,bottle,train,coco:293858:85586 (bottle)
+train/bottle/coco_86227.png,bottle,train,coco:336356:86227 (bottle)
+train/bottle/coco_87496.png,bottle,train,coco:156643:87496 (bottle)
+val/bottle/coco_88408.png,bottle,val,coco:157418:88408 (bottle)
+val/bottle/coco_91516.png,bottle,val,coco:523807:91516 (bottle)
+train/bottle/coco_91656.png,bottle,train,coco:18575:91656 (bottle)
+test/bag/coco_1169950.png,bag,test,coco:376112:1169950 (backpack)
+train/bag/coco_1174289.png,bag,train,coco:534041:1174289 (handbag)
+train/bag/coco_1179940.png,bag,train,coco:513567:1179940 (handbag)
+train/bag/coco_1181954.png,bag,train,coco:16451:1181954 (handbag)
+val/bag/coco_1430498.png,bag,val,coco:35682:1430498 (handbag)
+val/bottle/coco_1484676.png,bottle,val,coco:330818:1484676 (bottle)
+train/bag/coco_1837105.png,bag,train,coco:16451:1837105 (handbag)
+train/bottle/coco_1865579.png,bottle,train,coco:18575:1865579 (bottle)
+train/bottle/coco_1869111.png,bottle,train,coco:18575:1869111 (bottle)
+train/bottle/coco_1872914.png,bottle,train,coco:534041:1872914 (bottle)
+train/bag/coco_2071818.png,bag,train,coco:16451:2071818 (backpack)
+test/bottle/coco_2092939.png,bottle,test,coco:170670:2092939 (bottle)
+train/bottle/coco_78755.png,bottle,train,coco:474167:78755 (bottle)
+test/bottle/coco_86514.png,bottle,test,coco:146489:86514 (bottle)
+train/bottle/coco_91721.png,bottle,train,coco:511453:91721 (bottle)
+val/bag/coco_1169723.png,bag,val,coco:361238:1169723 (backpack)
+train/bag/coco_1173440.png,bag,train,coco:383842:1173440 (handbag)
+train/bag/coco_1177838.png,bag,train,coco:296222:1177838 (handbag)
+val/bag/coco_1421929.png,bag,val,coco:24610:1421929 (backpack)
+train/bag/coco_1431891.png,bag,train,coco:172595:1431891 (handbag)
+train/bag/coco_1445133.png,bag,train,coco:455937:1445133 (suitcase)
+train/bottle/coco_1489697.png,bottle,train,coco:35279:1489697 (bottle)
+train/bag/coco_1832951.png,bag,train,coco:455937:1832951 (handbag)
+train/bag/coco_2073019.png,bag,train,coco:172595:2073019 (backpack)
+train/bottle/coco_2093148.png,bottle,train,coco:414034:2093148 (bottle)
+train/bag/coco_2211458.png,bag,train,coco:154358:2211458 (handbag)
+val/bottle/coco_82684.png,bottle,val,coco:513283:82684 (bottle)
+test/bottle/coco_85818.png,bottle,test,coco:346638:85818 (bottle)
+train/bottle/coco_92866.png,bottle,train,coco:116208:92866 (bottle)
+test/bag/coco_1165173.png,bag,test,coco:415727:1165173 (backpack)
+train/bag/coco_1174731.png,bag,train,coco:281687:1174731 (handbag)
+val/bag/coco_1178566.png,bag,val,coco:580410:1178566 (handbag)
+val/bottle/coco_1484842.png,bottle,val,coco:300233:1484842 (bottle)
+train/bottle/coco_1491777.png,bottle,train,coco:340697:1491777 (bottle)
+train/bottle/coco_1493291.png,bottle,train,coco:340697:1493291 (bottle)
+train/bottle/coco_1493549.png,bottle,train,coco:340697:1493549 (bottle)
+train/bottle/coco_1494313.png,bottle,train,coco:340697:1494313 (bottle)
+train/bottle/coco_1495634.png,bottle,train,coco:340697:1495634 (bottle)
+train/bag/coco_1834725.png,bag,train,coco:394677:1834725 (handbag)
+train/bag/coco_1838163.png,bag,train,coco:281687:1838163 (handbag)
+train/bottle/coco_1865733.png,bottle,train,coco:476787:1865733 (bottle)
+train/bottle/coco_1870526.png,bottle,train,coco:236914:1870526 (bottle)
+train/bag/coco_2079067.png,bag,train,coco:524456:2079067 (handbag)
+train/bottle/coco_2094259.png,bottle,train,coco:476787:2094259 (bottle)
+train/bottle/coco_2094545.png,bottle,train,coco:476787:2094545 (bottle)
+train/bottle/coco_79964.png,bottle,train,coco:520077:79964 (bottle)
+train/bottle/coco_83557.png,bottle,train,coco:405691:83557 (bottle)
+train/bottle/coco_84713.png,bottle,train,coco:233238:84713 (bottle)
+val/bottle/coco_88082.png,bottle,val,coco:376264:88082 (bottle)
+train/bottle/coco_88153.png,bottle,train,coco:405691:88153 (bottle)
+val/bottle/coco_89699.png,bottle,val,coco:297084:89699 (bottle)
+val/bottle/coco_91883.png,bottle,val,coco:536073:91883 (bottle)
+test/bottle/coco_371373.png,bottle,test,coco:173091:371373 (bottle)
+test/bottle/coco_371516.png,bottle,test,coco:322163:371516 (bottle)
+train/bottle/coco_372424.png,bottle,train,coco:233238:372424 (bottle)
+train/bag/coco_1178386.png,bag,train,coco:78170:1178386 (handbag)
+train/bag/coco_1179612.png,bag,train,coco:398377:1179612 (handbag)
+train/bag/coco_1180424.png,bag,train,coco:398377:1180424 (handbag)
+train/bag/coco_1181594.png,bag,train,coco:398377:1181594 (handbag)
+test/bag/coco_1433696.png,bag,test,coco:168883:1433696 (handbag)
+val/bottle/coco_1485363.png,bottle,val,coco:375078:1485363 (bottle)
+train/bottle/coco_1487557.png,bottle,train,coco:180751:1487557 (bottle)
+test/bag/coco_1835223.png,bag,test,coco:436617:1835223 (handbag)
+train/bag/coco_1835395.png,bag,train,coco:261318:1835395 (handbag)
+train/bag/coco_2211601.png,bag,train,coco:257169:2211601 (handbag)
+test/bottle/coco_2213432.png,bottle,test,coco:64084:2213432 (bottle)

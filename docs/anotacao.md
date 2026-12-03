@@ -1,5 +1,7 @@
 # Guia de anotação dos frames de domínio
 
+> **Opcional.** O projeto não depende destas anotações: sem elas, a mudança de domínio é analisada de forma qualitativa, com exemplos visuais. Se os 30 frames de teste forem anotados, o código passa a calcular também o mAP no domínio novo. Os frames de adaptação só seriam usados numa extensão futura (curva de adaptação).
+
 Este guia explica como anotar os 75 frames extraídos dos vídeos de domínio. As anotações servem para duas coisas:
 
 - **`data/frames/dominio/test/`** (30 frames): medir quanto o modelo perde num ambiente novo. **Nunca entram no treino.**
