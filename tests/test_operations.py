@@ -1,11 +1,13 @@
 import math
 
+import numpy as np
 import pandas as pd
 import pytest
 
 from conveyor_counter.operations import (
     Alert,
     c_chart_limits,
+    control_chart,
     jam_alerts,
     min_window_s,
     no_crossing_alerts,
@@ -38,9 +40,16 @@ def test_slowdown_flags_only_windows_below_lcl() -> None:
 
 def test_no_crossings_ignores_leading_gap_but_not_trailing() -> None:
     # 0-10 s: first box still on its way to the line -> not an alert
-    alerts = no_crossing_alerts([10, 12, 40], duration_s=60, max_gap_s=15)
-    assert [(a.start_s, a.end_s) for a in alerts] == [(12, 40), (40, 60)]
+    alerts = no_crossing_alerts([10, 12, 30, 35], duration_s=60, max_gap_s=15)
+    assert [(a.start_s, a.end_s) for a in alerts] == [(12, 30), (35, 60)]
     assert no_crossing_alerts([], duration_s=60, max_gap_s=15) == []
+
+
+def test_consecutive_long_gaps_merge_into_one_alert() -> None:
+    # slowdown: one box every 20 s between 10 s and 70 s -> one alert, not three
+    alerts = no_crossing_alerts([0, 2, 4, 6, 8, 10, 30, 50, 70, 72, 74], 76, max_gap_s=6)
+    assert [(a.start_s, a.end_s) for a in alerts] == [(10, 70)]
+    assert "2 passagens" in alerts[0].detail
 
 
 def test_min_window_gives_positive_lower_limit() -> None:
@@ -100,3 +109,26 @@ def test_one_still_object_among_moving_ones_is_a_jam() -> None:
     pos = _positions(tracks)
     stops, jams = split_stops(jam_alerts(pos, fps, 2.0, 4), pos, fps)
     assert stops == [] and [a.track_id for a in jams] == [1]
+
+
+def test_throughput_can_start_after_zero() -> None:
+    df = throughput([5, 6, 16, 30], duration_s=30, window_s=10, start_s=5)
+    assert df["start_s"].tolist() == [5, 15] and df["count"].tolist() == [2, 1]
+
+
+def test_control_chart_flags_a_big_drop_only() -> None:
+    # 30 boxes/min (one every 2 s) for 10 min, with a crawl (one every 10 s) at 300-400 s
+    times = [t for t in np.arange(1, 600, 2.0) if not 300 <= t < 400]
+    times += list(np.arange(300, 400, 10.0))
+    chart = control_chart(times, duration_s=600)
+    assert chart is not None
+    assert abs(chart.nominal_per_min - 30) < 1
+    assert chart.centre >= 16 and chart.lcl > 0  # window long enough for a positive LCL
+    flagged = chart.windows[chart.windows["below_lcl"]]
+    assert len(flagged) >= 1
+    assert all(300 - chart.window_s < s < 400 for s in flagged["start_s"])
+
+
+def test_control_chart_none_when_too_short() -> None:
+    assert control_chart([1, 3, 5, 7, 9, 11], duration_s=12) is None
+    assert control_chart([], duration_s=600) is None

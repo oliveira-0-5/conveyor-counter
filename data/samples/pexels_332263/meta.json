@@ -1,0 +1,30 @@
+{
+ "order": 2,
+ "titulo": "Animação 3D, passadeira em S (Pexels 332263)",
+ "descricao": "Linha no troço reto de baixo. O modelo conta as 2 caixas que passam.",
+ "fonte": "https://www.pexels.com/video/332263/",
+ "licenca": "Licença Pexels",
+ "fps": 30.0,
+ "n_frames": 158,
+ "duration_s": 5.27,
+ "linha": {
+  "start": [
+   400,
+   460
+  ],
+  "end": [
+   400,
+   690
+  ],
+  "downstream": [
+   200,
+   600
+  ]
+ },
+ "classes_contadas": [
+  "box"
+ ],
+ "contagem_modelo": 2,
+ "contagem_real": 2,
+ "modelo": "yolo26n_pseudo.onnx"
+}

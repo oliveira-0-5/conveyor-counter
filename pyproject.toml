@@ -17,6 +17,8 @@ dependencies = [
     "albumentations>=2.0.8,<2.1",
     "lap>=0.5.12",
     "onnxruntime>=1.32,<1.33",
+    "onnx>=1.23,<1.24", # Ultralytics reads ONNX metadata with it when loading the model
+    "imageio-ffmpeg>=0.8,<0.9",
 ]
 
 [dependency-groups]
@@ -26,7 +28,6 @@ dev = [
 ]
 export = [
     "nncf>=3.5,<3.6",
-    "onnx>=1.23,<1.24",
     "onnxslim>=0.1.99,<0.2",
     "openvino>=2026.5,<2026.6",
 ]

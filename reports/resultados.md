@@ -79,7 +79,7 @@ Ponto de operação do pipeline: confiança 0,25, IoU 0,5. Resultado: **26 TP, 1
 |---|---|---|---|
 | Sensor escuro ao lado da passadeira detetado como `bag` | 5 FP | Objeto escuro e retangular, parecido com as malas pretas das pseudo-labels | Não: está parado e não é `box` |
 | Pessoa, braço ou pé junto à passadeira detetado como `bag` | 4 FP | Mesmo ruído do professor | Não: não é `box` |
-| A mesma caixa detetada como `box` e como `bag` | 1 FP | O modelo dá duas classes ao mesmo objeto, com confiança parecida (o YOLO26 não usa NMS, por isso não há um passo que elimine o duplicado) | Não: o track fica com a classe da maioria |
+| A mesma caixa detetada como `box` e como `bag` | 1 FP | O modelo dá duas classes ao mesmo objeto, com confiança parecida. O pós-processamento não remove duplicados entre classes diferentes | Não: o track fica com a classe da maioria |
 | `bag` sobre um objeto não anotado (câmara B) | 1 FP | Incerto: mala real ou erro | – |
 | Resma a entrar no topo da imagem, sem anotação | 1 FP | **Erro de anotação** | – |
 | Pilha de resmas anotada como 1 objeto e detetada como 2 | 3 FP + 1 FN (2 imagens) | **Ambiguidade de anotação**: o que é "uma caixa"? | Sim: contaria a mais |

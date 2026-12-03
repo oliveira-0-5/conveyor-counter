@@ -86,7 +86,7 @@ def ops_report(out_root: Path) -> pd.DataFrame:
     for gt_path in sorted(CLIPS_DIR.glob("*_gt.json")):
         gt = json.loads(gt_path.read_text())
         name = gt["scenario"]["name"]
-        stats, alerts = analyze(
+        stats, alerts, _ = analyze(
             pd.read_csv(run_dir / f"{name}_events.csv"),
             pd.read_csv(run_dir / f"{name}_tracks.csv"),
             pd.read_csv(run_dir / f"{name}_positions.csv"),

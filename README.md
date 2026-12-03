@@ -67,13 +67,13 @@ Requisitos: [uv](https://docs.astral.sh/uv/) e, para treinar, uma GPU NVIDIA (o 
 ```bash
 uv sync                    # cria o ambiente com Python 3.12 e as versões fixadas em uv.lock
 uv run pytest              # corre os testes
-uv run streamlit run app.py
+uv run streamlit run demo/app.py
 ```
 
 ## Estrutura
 
 ```
-app.py                  demo Streamlit
+demo/                   demo Streamlit (app.py, requirements.txt só para CPU)
 configs/                linha de contagem por vídeo (lines.yaml)
 src/conveyor_counter/   código do projeto (pacote Python)
 tests/                  testes (pytest)

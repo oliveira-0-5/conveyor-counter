@@ -43,10 +43,27 @@ BENCH_VIDEO = next(COUNTING_VIDEOS_DIR.glob("5370836*.mp4"))
 N_FRAMES, N_WARMUP = 100, 10
 
 
+def sanitize_onnx(path: Path) -> None:
+    """Drop the absolute training-data path Ultralytics writes into the ONNX metadata.
+
+    The ONNX model is versioned (the demo needs it) and the path contains the local
+    username; only the file name of the data config is kept.
+    """
+    import onnx  # only needed here; part of the main dependencies
+
+    model = onnx.load(str(path))
+    for prop in model.metadata_props:
+        if prop.key == "description" and " trained on " in prop.value:
+            head, data = prop.value.split(" trained on ", 1)
+            prop.value = f"{head} trained on {Path(data.replace(chr(92), '/')).name}"
+    onnx.save(model, str(path))
+
+
 def export_missing() -> None:
     """Create the exported models if they are not there yet (needs the export group)."""
     if not FORMATS["ONNX FP32"].exists():
         YOLO(str(SOURCE)).export(format="onnx", imgsz=640, simplify=True)
+        sanitize_onnx(FORMATS["ONNX FP32"])
     if not FORMATS["OpenVINO FP32"].exists():
         YOLO(str(SOURCE)).export(format="openvino", imgsz=640)
     if not FORMATS["OpenVINO INT8"].exists():

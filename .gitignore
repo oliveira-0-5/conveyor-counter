@@ -43,3 +43,5 @@ reports/counting/**/*_positions.csv
 reports/counting/line_sweep/
 reports/evaluation/real_counts/
 reports/evaluation/cpu_pipeline/
+
+!models/yolo26n_pseudo.onnx

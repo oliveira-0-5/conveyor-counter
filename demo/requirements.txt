@@ -1,0 +1,18 @@
+# Demo deployment (Streamlit Community Cloud, Hugging Face Spaces, ...): CPU-only stack.
+# The project's uv.lock pins CUDA PyTorch (several GB) for training; the demo needs none
+# of it. Versions match uv.lock so the demo runs the same code that was evaluated.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu
+ultralytics==8.4.225
+supervision==0.32.3
+onnxruntime==1.32.0
+onnx==1.23.2
+lap==0.5.14
+opencv-python==5.1.0.95
+numpy==2.2.6
+pandas==2.3.3
+pyyaml==6.0.4
+streamlit==1.68.0
+altair==6.3.0
+imageio-ffmpeg==0.8.2

@@ -42,17 +42,19 @@ class Alert:
     track_id: int | None = None  # set for per-object alerts (jams)
 
 
-def throughput(event_times: Sequence[float], duration_s: float, window_s: float) -> pd.DataFrame:
-    """Count of events per consecutive window [k*w, (k+1)*w). Partial last window dropped."""
-    n_windows = int(duration_s // window_s)
+def throughput(
+    event_times: Sequence[float], duration_s: float, window_s: float, start_s: float = 0.0
+) -> pd.DataFrame:
+    """Events per consecutive window [start + k*w, start + (k+1)*w). Partial last one dropped."""
+    n_windows = max(0, int((duration_s - start_s) // window_s))
     counts = np.zeros(n_windows, dtype=int)
     for t in event_times:
-        k = int(t // window_s)
-        if k < n_windows:
+        k = int((t - start_s) // window_s) if t >= start_s else -1
+        if 0 <= k < n_windows:
             counts[k] += 1
     return pd.DataFrame(
         {
-            "start_s": np.arange(n_windows) * window_s,
+            "start_s": start_s + np.arange(n_windows) * window_s,
             "count": counts,
             "per_minute": counts * (60.0 / window_s),
         }
@@ -74,6 +76,56 @@ def min_window_s(rate_per_min: float, min_c: float = 9.0) -> float:
     return min_c * 60.0 / rate_per_min
 
 
+@dataclass(frozen=True)
+class ControlChart:
+    """c-chart of boxes per window against a nominal rate."""
+
+    nominal_per_min: float
+    window_s: float
+    centre: float
+    lcl: float
+    ucl: float
+    baseline_end_s: float
+    windows: pd.DataFrame  # start_s, count, per_minute, below_lcl
+
+
+def control_chart(
+    event_times: Sequence[float],
+    duration_s: float,
+    baseline_share: float = 0.3,
+    min_c: float = 16.0,
+    step_s: float = 5.0,
+    min_windows: int = 4,
+    nominal_per_min: float | None = None,
+) -> ControlChart | None:
+    """Build a c-chart, or None if the recording is too short for one.
+
+    Nominal rate: given (in a plant it comes from the line's spec or history) or estimated
+    from the first `baseline_share` of the recording after the first crossing (before it,
+    the belt may simply not have brought a box yet).
+    Window: long enough that the expected count c >= min_c. With c = 16 the lower limit is
+    c - 3*sqrt(c) = 4, i.e. an alarm needs a window to fall to about a quarter of nominal:
+    c-charts catch big drops only (subtle drifts need CUSUM/EWMA charts).
+    """
+    times = np.sort(np.asarray(event_times, dtype=float))
+    if len(times) < 5:
+        return None
+    t0 = float(times[0])
+    baseline_end = t0 + baseline_share * (duration_s - t0)
+    if nominal_per_min is None:
+        n_base = int(((times >= t0) & (times < baseline_end)).sum())
+        nominal_per_min = 60.0 * n_base / max(baseline_end - t0, 1e-9)
+    if nominal_per_min <= 0:
+        return None
+    window = math.ceil(min_window_s(nominal_per_min, min_c) / step_s) * step_s
+    windows = throughput(times, duration_s, window, start_s=t0)
+    if len(windows) < min_windows:
+        return None
+    centre, lcl, ucl = c_chart_limits([nominal_per_min * window / 60.0])
+    windows["below_lcl"] = windows["count"] < lcl
+    return ControlChart(nominal_per_min, window, centre, lcl, ucl, baseline_end, windows)
+
+
 def slowdown_alerts(windows: pd.DataFrame, window_s: float, lcl: float) -> list[Alert]:
     """Windows whose count is strictly below the lower control limit."""
     return [
@@ -89,15 +141,30 @@ def no_crossing_alerts(
     """Gaps without crossings longer than max_gap_s, from the first crossing to the end.
 
     The gap before the first crossing is ignored: at the start of a recording the belt
-    may simply not have brought the first box to the line yet.
+    may simply not have brought the first box to the line yet. Consecutive long gaps
+    (a box now and then during a slowdown) are merged into one alert, so the operator
+    sees one problem instead of a stream of alerts.
     """
     if len(event_times) == 0:
         return []
     times = [*sorted(event_times), duration_s]
+    gaps = [(a, b) for a, b in zip(times[:-1], times[1:], strict=True) if b - a > max_gap_s]
+    merged: list[list[float]] = []  # [start, end, number of long gaps]
+    for a, b in gaps:
+        if merged and merged[-1][1] == a:
+            merged[-1][1], merged[-1][2] = b, merged[-1][2] + 1
+        else:
+            merged.append([a, b, 1])
     return [
-        Alert("sem_passagens", a, b, f"{b - a:.1f} s sem passagens")
-        for a, b in zip(times[:-1], times[1:], strict=True)
-        if b - a > max_gap_s
+        Alert(
+            "sem_passagens",
+            a,
+            b,
+            f"{b - a:.1f} s sem passagens"
+            if n == 1
+            else f"{b - a:.1f} s com só {n - 1} passagens (intervalos > {max_gap_s:.1f} s)",
+        )
+        for a, b, n in merged
     ]
 
 
@@ -205,16 +272,18 @@ def analyze(
     min_stationary_s: float = 2.0,
     tol_px: float = 5.0,
     gap_factor: float = 3.0,
-) -> tuple[dict[str, float], list[Alert]]:
-    """Statistics + all alerts from one pipeline run (the CSVs pipeline.py writes).
+) -> tuple[dict[str, float], list[Alert], ControlChart | None]:
+    """Statistics, all alerts and the c-chart (None if too short) from one pipeline run.
 
     The no-crossing threshold adapts to the line: gap_factor x median inter-arrival time.
     """
     times = np.sort(events["time_s"].to_numpy()) if len(events) else np.array([])
     max_gap = gap_factor * float(np.median(np.diff(times))) if len(times) > 2 else math.inf
     stops, jams = split_stops(jam_alerts(positions, fps, min_stationary_s, tol_px), positions, fps)
+    chart = control_chart(times, duration_s)
+    slow = slowdown_alerts(chart.windows, chart.window_s, chart.lcl) if chart else []
     alerts = sorted(
-        [*stops, *jams, *no_crossing_alerts(times, duration_s, max_gap)],
+        [*stops, *jams, *no_crossing_alerts(times, duration_s, max_gap), *slow],
         key=lambda a: a.start_s,
     )
-    return summarize(events, tracks, duration_s, stops), alerts
+    return summarize(events, tracks, duration_s, stops), alerts, chart

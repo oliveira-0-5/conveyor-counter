@@ -18,6 +18,7 @@ Usage:
 import argparse
 import time
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -95,7 +96,9 @@ def process_video(
     count_classes: set[str] | None = frozenset({"box"}),
     write_video: bool = True,
     device: str | None = None,
+    on_progress: Callable[[int, int], None] | None = None,
 ) -> RunResult:
+    """Detect, track and count one video. `on_progress(done, total)` is called every frame."""
     info = get_video_info(video)
     vid = video_id(video)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -144,6 +147,8 @@ def process_video(
                 log.points.append((idx, float(x), float(y)))
                 log.votes[cls] += 1
         counter.update(idx, idx / info.fps, obs)
+        if on_progress is not None:
+            on_progress(idx + 1, info.n_frames)
 
         if writer is not None:
             frame = result.orig_img.copy()

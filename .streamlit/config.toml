@@ -1,0 +1,5 @@
+[server]
+maxUploadSize = 50  # MB; clips are limited to 15 s anyway
+
+[browser]
+gatherUsageStats = false

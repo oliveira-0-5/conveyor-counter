@@ -1,0 +1,30 @@
+{
+ "order": 1,
+ "titulo": "Turno sintético (5 min) com abrandamento e paragem",
+ "descricao": "Clip gerado neste projeto: recortes do conjunto de teste colados numa passadeira desenhada. Entre 120 s e 200 s a passadeira abranda para 20 % da velocidade; aos 240 s pára durante 6 s. Mostra os alertas e a carta de controlo.",
+ "fonte": "Gerado neste projeto (conveyor_counter.synthetic_clips)",
+ "licenca": "AGPL-3.0, como o resto do projeto",
+ "fps": 30.0,
+ "n_frames": 9000,
+ "duration_s": 300.0,
+ "linha": {
+  "start": [
+   640,
+   360
+  ],
+  "end": [
+   640,
+   660
+  ],
+  "downstream": [
+   340,
+   510
+  ]
+ },
+ "classes_contadas": [
+  "box"
+ ],
+ "contagem_modelo": 88,
+ "contagem_real": 99,
+ "modelo": "yolo26n_pseudo.onnx"
+}

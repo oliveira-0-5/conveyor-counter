@@ -16,6 +16,7 @@ Usage:
     uv run python -m conveyor_counter.synthetic_clips
 """
 
+import argparse
 import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -42,6 +43,7 @@ class Scenario:
     distractor_share: float = 0.0  # share of bags/bottles among objects
     stops: list[tuple[float, float]] = field(default_factory=list)  # (start_s, length_s)
     reversals: list[tuple[float, float]] = field(default_factory=list)  # (start_s, length_s)
+    slowdowns: list[tuple[float, float, float]] = field(default_factory=list)  # (+ factor)
     pillar: bool = False
     seed: int = 0
 
@@ -54,6 +56,16 @@ SCENARIOS = [
     Scenario("oclusao", pillar=True, seed=5),
     Scenario("recuo", reversals=[(12.0, 1.0), (27.0, 1.0)], seed=6),
 ]
+# Demo only (not part of the benchmark): a 5-min "shift" long enough for a c-chart,
+# with a slowdown to 20 % speed and a short stop. Written to OUT_DIR / "demo".
+DEMO_SCENARIO = Scenario(
+    "turno",
+    duration_s=300.0,
+    distractor_share=0.15,
+    slowdowns=[(120.0, 80.0, 0.2)],
+    stops=[(240.0, 6.0)],
+    seed=7,
+)
 
 
 def belt_velocity(s: Scenario, t: float) -> float:
@@ -62,7 +74,8 @@ def belt_velocity(s: Scenario, t: float) -> float:
         return 0.0
     if any(a <= t < a + d for a, d in s.reversals):
         return +s.speed_px
-    return -s.speed_px
+    factor = next((k for a, d, k in s.slowdowns if a <= t < a + d), 1.0)
+    return -s.speed_px * factor
 
 
 def draw_belt(offset: float) -> np.ndarray:
@@ -170,6 +183,12 @@ def render(s: Scenario, out_dir: Path = OUT_DIR) -> dict:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--demo", action="store_true", help="render the 5-min demo clip only")
+    if parser.parse_args().demo:
+        gt = render(DEMO_SCENARIO, OUT_DIR / "demo")
+        print(f"turno: {len(gt['events'])} boxes crossed in {DEMO_SCENARIO.duration_s:.0f} s")
+        return
     for s in SCENARIOS:
         gt = render(s)
         print(f"{s.name:12s} {len(gt['events']):3d} boxes crossed in {s.duration_s:.0f} s")
